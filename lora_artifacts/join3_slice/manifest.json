@@ -1,0 +1,3365 @@
+{
+  "name": "join3_slice",
+  "version": 1,
+  "status": "frozen",
+  "generated_at_utc": "2026-11-30T19:12:24+00:00",
+  "purpose": "held-out evaluation slice for the 3+-join query class: the arm D decision rests on this denominator instead of the 30 3+-join questions inside OOD-876",
+  "contract": {
+    "min_join_depth": 3,
+    "join_depth_definition": "count of JOIN nodes in the parsed gold statement (joins inside CTEs and subqueries included); join_depth_outer is the same count for the outermost SELECT",
+    "row_gate": {
+      "min_rows": 1,
+      "max_rows": 200
+    },
+    "stability": "each gold runs twice in one session against one frozen fixture; accepted only when both runs return the same row count and the same bag digest; ordered digests are recorded too",
+    "question_overlap_limit": 0.8,
+    "schema_overlap_limits": {
+      "bird_and_eval_families": [
+        0.8,
+        0.6
+      ],
+      "pg_hard_table_jaccard": 0.5,
+      "clubdata_shared_tables": 3
+    },
+    "fixture_caps": {
+      "max_rows_per_sqlite_table": 2000
+    }
+  },
+  "server": {
+    "engine": "PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1)",
+    "database": "financial",
+    "connection": "127.0.0.1:5444 dbname=<as configured>, temporary tables, default_transaction_read_only=off",
+    "timezone": "UTC",
+    "statement_timeout_ms": 20000
+  },
+  "sources": {
+    "ds_nl2sql": {
+      "source_id": "zhangxiang666/DS-NL2SQL",
+      "revision": "66c7008d899b9df319b9b2327dc4027f8dd6e7d9",
+      "license": "MIT",
+      "frozen_diagnostics_pool_jsonl_sha256": "e39188abc4641d81575e4a0c546970ab7c3a7b50e604d5f1cfaad59ccf8e180b",
+      "frozen_diagnostics_pool_rows": 151,
+      "cache_json_sha256": "28672c3ce9ee40b6a9d1121d5ce98a2ce86bf93360964671a2b0ece645314811",
+      "cache_zip_sha256": "206cedbfc5a7da9566074ccdecacd859baf8ab109d4f05bcc8ac080f18f63c2f",
+      "note": "same source, revision and screens as the 151-row reserved diagnostics pool; in_frozen_pool separates the reserved rows from the extension"
+    },
+    "omeryentur": {
+      "source_id": "omeryentur/text-to-postgresql",
+      "revision": "33cc31467640859ee20b1ce97a7fac5b2ef24858",
+      "license": "MIT",
+      "cache_parquet_sha256": "0a8879248dee9614e239ac58eb2c555c05d0e159ad56ac1c30acd6d1867bbab3",
+      "kept_training_file_sha256": "7cbb199385fa39673f1365d211824eeb5d6fa30067464388c8905f2229901c91"
+    },
+    "gretelai": {
+      "source_id": "gretelai/synthetic_text_to_sql",
+      "revision": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "license": "Apache-2.0",
+      "cache_parquet_sha256": "2bee9ac07cf5057d36b5ea30fb47d948697e882f42bd1cc661185396287c0180",
+      "kept_training_file_sha256": "01ebf515572964bf8d10e9db2d360b736e382cb47fb084e5dea1cd87ad73017b"
+    }
+  },
+  "families": {
+    "count": 116,
+    "group_size_histogram": {
+      "1": 58,
+      "2": 29,
+      "3": 9,
+      "4": 10,
+      "5": 4,
+      "6": 1,
+      "7": 3,
+      "12": 1,
+      "17": 1
+    },
+    "questions_in_largest_family": 17,
+    "single_question_families": 58,
+    "macro_weight_per_family": 0.008621,
+    "groups": [
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_63502f59b50e",
+        "db_id": "omeryentur_63502f59b50e",
+        "source": "omeryentur",
+        "tables": [
+          "author",
+          "cite",
+          "conference",
+          "domain",
+          "domain_author",
+          "domain_conference",
+          "domain_journal",
+          "domain_keyword",
+          "domain_publication",
+          "journal",
+          "keyword",
+          "organization",
+          "publication",
+          "publication_keyword",
+          "writes"
+        ],
+        "questions": 17,
+        "join_depths": {
+          "3": 13,
+          "4": 4
+        },
+        "slice_ids": [
+          "join3-omeryentur-20694",
+          "join3-omeryentur-20696",
+          "join3-omeryentur-23558",
+          "join3-omeryentur-25271",
+          "join3-omeryentur-25274",
+          "join3-omeryentur-25570",
+          "join3-omeryentur-25917",
+          "join3-omeryentur-28995",
+          "join3-omeryentur-29000",
+          "join3-omeryentur-29002",
+          "join3-omeryentur-29078",
+          "join3-omeryentur-30940",
+          "join3-omeryentur-30942",
+          "join3-omeryentur-31991",
+          "join3-omeryentur-33304",
+          "join3-omeryentur-36820",
+          "join3-omeryentur-39121"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_f7aba1e50729",
+        "db_id": "omeryentur_f7aba1e50729",
+        "source": "omeryentur",
+        "tables": [
+          "countries",
+          "departments",
+          "employees",
+          "job_history",
+          "jobs",
+          "locations",
+          "regions"
+        ],
+        "questions": 12,
+        "join_depths": {
+          "3": 9,
+          "4": 3
+        },
+        "slice_ids": [
+          "join3-omeryentur-23789",
+          "join3-omeryentur-26472",
+          "join3-omeryentur-35958",
+          "join3-omeryentur-35960",
+          "join3-omeryentur-35963",
+          "join3-omeryentur-40599",
+          "join3-omeryentur-40600",
+          "join3-omeryentur-40602",
+          "join3-omeryentur-40606",
+          "join3-omeryentur-40607",
+          "join3-omeryentur-40609",
+          "join3-omeryentur-40611"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_6be26311c5d2",
+        "db_id": "code_snippet_management_and_evaluation",
+        "source": "ds_nl2sql",
+        "tables": [
+          "code_snippets",
+          "permissions",
+          "programming_languages",
+          "quality_scores",
+          "snippet_categories",
+          "snippet_category_mapping",
+          "snippet_comments",
+          "snippet_ownership",
+          "snippet_ratings",
+          "snippet_tag_mapping",
+          "snippet_tags",
+          "snippet_usage",
+          "snippet_versions",
+          "user_permissions",
+          "users"
+        ],
+        "questions": 7,
+        "join_depths": {
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "7": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-12",
+          "join3-ds_nl2sql-13",
+          "join3-ds_nl2sql-288",
+          "join3-ds_nl2sql-473",
+          "join3-ds_nl2sql-5",
+          "join3-ds_nl2sql-590",
+          "join3-ds_nl2sql-626"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_98f0a4e89cbe",
+        "db_id": "omeryentur_98f0a4e89cbe",
+        "source": "omeryentur",
+        "tables": [
+          "car_makers",
+          "car_names",
+          "cars_data",
+          "continents",
+          "countries",
+          "model_list"
+        ],
+        "questions": 7,
+        "join_depths": {
+          "3": 5,
+          "4": 2
+        },
+        "slice_ids": [
+          "join3-omeryentur-26838",
+          "join3-omeryentur-27852",
+          "join3-omeryentur-27853",
+          "join3-omeryentur-27860",
+          "join3-omeryentur-27862",
+          "join3-omeryentur-27864",
+          "join3-omeryentur-27869"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_d779926993d1",
+        "db_id": "workshop_and_course_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "assignments",
+          "course_instructors",
+          "course_participants",
+          "courses",
+          "evaluations",
+          "instructors",
+          "materials",
+          "participants",
+          "session_instructors",
+          "session_participants",
+          "sessions"
+        ],
+        "questions": 7,
+        "join_depths": {
+          "3": 2,
+          "4": 4,
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-11",
+          "join3-ds_nl2sql-1247",
+          "join3-ds_nl2sql-1285",
+          "join3-ds_nl2sql-1295",
+          "join3-ds_nl2sql-1538",
+          "join3-ds_nl2sql-20",
+          "join3-ds_nl2sql-9"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_8ca73f39a2c9",
+        "db_id": "omeryentur_8ca73f39a2c9",
+        "source": "omeryentur",
+        "tables": [
+          "item",
+          "review",
+          "trust",
+          "useracct"
+        ],
+        "questions": 6,
+        "join_depths": {
+          "3": 5,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-omeryentur-33259",
+          "join3-omeryentur-37645",
+          "join3-omeryentur-38700",
+          "join3-omeryentur-38702",
+          "join3-omeryentur-38704",
+          "join3-omeryentur-38709"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_2aca385bb80a",
+        "db_id": "omeryentur_2aca385bb80a",
+        "source": "omeryentur",
+        "tables": [
+          "happy_hour",
+          "happy_hour_member",
+          "member",
+          "shop"
+        ],
+        "questions": 5,
+        "join_depths": {
+          "3": 5
+        },
+        "slice_ids": [
+          "join3-omeryentur-27931",
+          "join3-omeryentur-27937",
+          "join3-omeryentur-27940",
+          "join3-omeryentur-27941",
+          "join3-omeryentur-35207"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_799fa189df3c",
+        "db_id": "healthcare_data_management_and_patient_treatment_tracking",
+        "source": "ds_nl2sql",
+        "tables": [
+          "audit_logs",
+          "diagnoses",
+          "locations",
+          "medications",
+          "patient_medications",
+          "patients",
+          "reports",
+          "role_permissions",
+          "treatments",
+          "users"
+        ],
+        "questions": 5,
+        "join_depths": {
+          "3": 2,
+          "4": 3
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1099",
+          "join3-ds_nl2sql-1143",
+          "join3-ds_nl2sql-1153",
+          "join3-ds_nl2sql-1266",
+          "join3-ds_nl2sql-1329"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_8409cc530e11",
+        "db_id": "university_course_scheduling_and_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "colleges",
+          "courses",
+          "departments",
+          "enrollments",
+          "instructors",
+          "meetings",
+          "prerequisites",
+          "sections",
+          "students",
+          "users",
+          "waitlist"
+        ],
+        "questions": 5,
+        "join_depths": {
+          "3": 1,
+          "4": 2,
+          "5": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1286",
+          "join3-ds_nl2sql-1328",
+          "join3-ds_nl2sql-1334",
+          "join3-ds_nl2sql-1352",
+          "join3-ds_nl2sql-29"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_96fa9f321f95",
+        "db_id": "omeryentur_96fa9f321f95",
+        "source": "omeryentur",
+        "tables": [
+          "dorm",
+          "dorm_amenity",
+          "has_amenity",
+          "lives_in",
+          "student"
+        ],
+        "questions": 5,
+        "join_depths": {
+          "3": 4,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-omeryentur-7922",
+          "join3-omeryentur-7927",
+          "join3-omeryentur-7961",
+          "join3-omeryentur-7963",
+          "join3-omeryentur-7965"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_0b59f7bc1d31",
+        "db_id": "gretelai_0b59f7bc1d31",
+        "source": "gretelai",
+        "tables": [
+          "clinics",
+          "conditions",
+          "patients",
+          "therapies"
+        ],
+        "questions": 4,
+        "join_depths": {
+          "3": 4
+        },
+        "slice_ids": [
+          "join3-gretelai-21832",
+          "join3-gretelai-43333",
+          "join3-gretelai-71565",
+          "join3-gretelai-99377"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_0c8449db0cbc",
+        "db_id": "biochemical_compound_analysis_and_classification",
+        "source": "ds_nl2sql",
+        "tables": [
+          "compound_access_logs",
+          "compounds",
+          "metrics",
+          "research_projects",
+          "superclasses",
+          "users"
+        ],
+        "questions": 4,
+        "join_depths": {
+          "3": 3,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-240",
+          "join3-ds_nl2sql-246",
+          "join3-ds_nl2sql-672",
+          "join3-ds_nl2sql-679"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_253c25707334",
+        "db_id": "agricultural_or_ecological_simulation_parameters",
+        "source": "ds_nl2sql",
+        "tables": [
+          "climate_conditions",
+          "collaborations",
+          "crops",
+          "seasons",
+          "simulation_results",
+          "simulations",
+          "soil_types",
+          "users",
+          "water_sources"
+        ],
+        "questions": 4,
+        "join_depths": {
+          "3": 3,
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1384",
+          "join3-ds_nl2sql-19",
+          "join3-ds_nl2sql-26",
+          "join3-ds_nl2sql-959"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_26495911d771",
+        "db_id": "tax_professional_directory_and_service_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "appointments",
+          "clients",
+          "documents",
+          "offices",
+          "payments",
+          "professional_services",
+          "professionals",
+          "reviews",
+          "services",
+          "users"
+        ],
+        "questions": 4,
+        "join_depths": {
+          "3": 2,
+          "4": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1095",
+          "join3-ds_nl2sql-1242",
+          "join3-ds_nl2sql-1260",
+          "join3-ds_nl2sql-1349"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_4692d6fe2a7a",
+        "db_id": "film_production_and_distribution",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "distribution_partners",
+          "film_distribution",
+          "film_genres",
+          "film_production_companies",
+          "films",
+          "genres",
+          "marketing_materials",
+          "production_companies",
+          "production_notes",
+          "revenue_by_region",
+          "social_media",
+          "users"
+        ],
+        "questions": 4,
+        "join_depths": {
+          "3": 3,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1362",
+          "join3-ds_nl2sql-1755",
+          "join3-ds_nl2sql-715",
+          "join3-ds_nl2sql-731"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_66104b2e05bc",
+        "db_id": "real_estate_property_management_and_sales_analysis",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "amenities",
+          "locations",
+          "ownerships",
+          "points_of_interest",
+          "properties",
+          "property_amenities",
+          "property_types",
+          "renovations",
+          "sales",
+          "users"
+        ],
+        "questions": 4,
+        "join_depths": {
+          "3": 2,
+          "4": 1,
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1473",
+          "join3-ds_nl2sql-1492",
+          "join3-ds_nl2sql-33",
+          "join3-ds_nl2sql-34"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_9822d0b387ed",
+        "db_id": "supercomputer_performance_metrics",
+        "source": "ds_nl2sql",
+        "tables": [
+          "benchmarks",
+          "institutions",
+          "manufacturers",
+          "supercomputer_history",
+          "supercomputers",
+          "user_submissions",
+          "users"
+        ],
+        "questions": 4,
+        "join_depths": {
+          "3": 3,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1067",
+          "join3-ds_nl2sql-1713",
+          "join3-ds_nl2sql-1730",
+          "join3-ds_nl2sql-1734"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_a00fef4681ae",
+        "db_id": "geographic_information_system__gis__and_trail_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "emergency_services",
+          "maintenance",
+          "permissions",
+          "roles",
+          "trail_conditions",
+          "trail_maps",
+          "trail_reviews",
+          "trail_segments",
+          "trails",
+          "usage",
+          "users",
+          "weather"
+        ],
+        "questions": 4,
+        "join_depths": {
+          "3": 2,
+          "4": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1458",
+          "join3-ds_nl2sql-1737",
+          "join3-ds_nl2sql-1798",
+          "join3-ds_nl2sql-1803"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_d0cd74486883",
+        "db_id": "stock_market_data_analysis_89457",
+        "source": "ds_nl2sql",
+        "tables": [
+          "alerts",
+          "dividends",
+          "insider_trades",
+          "news",
+          "reports",
+          "stock_prices",
+          "stock_splits",
+          "stocks",
+          "user_stocks",
+          "users"
+        ],
+        "questions": 4,
+        "join_depths": {
+          "3": 3,
+          "7": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1189",
+          "join3-ds_nl2sql-3",
+          "join3-ds_nl2sql-646",
+          "join3-ds_nl2sql-864"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_d2de4d4654ba",
+        "db_id": "construction_material_specifications_and_testing",
+        "source": "ds_nl2sql",
+        "tables": [
+          "product_categories",
+          "product_category_mapping",
+          "product_versions",
+          "products",
+          "roles",
+          "testing_results",
+          "testing_standards",
+          "user_activity_logs",
+          "users"
+        ],
+        "questions": 4,
+        "join_depths": {
+          "3": 3,
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1030",
+          "join3-ds_nl2sql-1098",
+          "join3-ds_nl2sql-1211",
+          "join3-ds_nl2sql-1219"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_225d24e93de1",
+        "db_id": "movie_database_management_and_analytics_40482",
+        "source": "ds_nl2sql",
+        "tables": [
+          "cast",
+          "genres",
+          "movie_analytics",
+          "movie_genres",
+          "movie_production_companies",
+          "movie_production_countries",
+          "movie_ratings",
+          "movie_spoken_languages",
+          "movie_versions",
+          "movies",
+          "production_companies",
+          "production_countries",
+          "spoken_languages",
+          "users"
+        ],
+        "questions": 3,
+        "join_depths": {
+          "4": 1,
+          "5": 1,
+          "7": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-68",
+          "join3-ds_nl2sql-70",
+          "join3-ds_nl2sql-74"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_41cfee140237",
+        "db_id": "economic_time_series_data",
+        "source": "ds_nl2sql",
+        "tables": [
+          "data_access",
+          "data_sources",
+          "data_validation",
+          "economic_data",
+          "users"
+        ],
+        "questions": 3,
+        "join_depths": {
+          "3": 1,
+          "4": 1,
+          "7": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1202",
+          "join3-ds_nl2sql-1692",
+          "join3-ds_nl2sql-1699"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_7268438f51ac",
+        "db_id": "neurological_signal_acquisition_and_monitoring",
+        "source": "ds_nl2sql",
+        "tables": [
+          "clinicians",
+          "patients",
+          "signal_annotations",
+          "signal_associations",
+          "signal_channels",
+          "signal_quality_metrics",
+          "signal_status",
+          "signal_types",
+          "signal_units",
+          "signals"
+        ],
+        "questions": 3,
+        "join_depths": {
+          "4": 1,
+          "5": 1,
+          "6": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1357",
+          "join3-ds_nl2sql-17",
+          "join3-ds_nl2sql-28"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_a1627ef6d852",
+        "db_id": "movie_data_analytics_and_reporting",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "awards",
+          "box_office",
+          "financials",
+          "ratings",
+          "trailers",
+          "users"
+        ],
+        "questions": 3,
+        "join_depths": {
+          "3": 3
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1133",
+          "join3-ds_nl2sql-280",
+          "join3-ds_nl2sql-766"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_abbbc2c20809",
+        "db_id": "gretelai_abbbc2c20809",
+        "source": "gretelai",
+        "tables": [
+          "fish_farms",
+          "fish_inventory",
+          "fish_species",
+          "water_quality"
+        ],
+        "questions": 3,
+        "join_depths": {
+          "3": 3
+        },
+        "slice_ids": [
+          "join3-gretelai-15261",
+          "join3-gretelai-27227",
+          "join3-gretelai-34557"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_b65597b54bd7",
+        "db_id": "omeryentur_b65597b54bd7",
+        "source": "omeryentur",
+        "tables": [
+          "addresses",
+          "assessment_notes",
+          "behavior_incident",
+          "detention",
+          "ref_address_types",
+          "ref_detention_type",
+          "ref_incident_type",
+          "student_addresses",
+          "students",
+          "students_in_detention",
+          "teachers"
+        ],
+        "questions": 3,
+        "join_depths": {
+          "3": 3
+        },
+        "slice_ids": [
+          "join3-omeryentur-1194",
+          "join3-omeryentur-1210",
+          "join3-omeryentur-1262"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_d6fd7876f005",
+        "db_id": "stock_market_data_and_financial_analysis_252394",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "adjusted_prices",
+          "analyst_ratings",
+          "analysts",
+          "daily_prices",
+          "dividends",
+          "splits",
+          "stocks",
+          "users"
+        ],
+        "questions": 3,
+        "join_depths": {
+          "3": 1,
+          "4": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-15",
+          "join3-ds_nl2sql-480",
+          "join3-ds_nl2sql-868"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_dd10a4424b17",
+        "db_id": "omeryentur_dd10a4424b17",
+        "source": "omeryentur",
+        "tables": [
+          "apartment_bookings",
+          "apartment_buildings",
+          "apartment_facilities",
+          "apartments",
+          "guests",
+          "view_unit_status"
+        ],
+        "questions": 3,
+        "join_depths": {
+          "3": 3
+        },
+        "slice_ids": [
+          "join3-omeryentur-6127",
+          "join3-omeryentur-6585",
+          "join3-omeryentur-6591"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_ddc036b9e59c",
+        "db_id": "statistical_analysis_of_event_rates_in_populations",
+        "source": "ds_nl2sql",
+        "tables": [
+          "admin_logs",
+          "data_imports",
+          "event_access_logs",
+          "event_bins",
+          "event_reports",
+          "event_statistics",
+          "notifications",
+          "roles",
+          "user_profiles"
+        ],
+        "questions": 3,
+        "join_depths": {
+          "3": 2,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-471",
+          "join3-ds_nl2sql-539",
+          "join3-ds_nl2sql-762"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_0e2133f73b10",
+        "db_id": "weather_data_collection_and_analysis_394636",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "conditions",
+          "locations",
+          "report_metadata",
+          "users",
+          "weather_conditions",
+          "weather_reports",
+          "weather_sources"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1046",
+          "join3-ds_nl2sql-1050"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_0eef62a3b935",
+        "db_id": "omeryentur_0eef62a3b935",
+        "source": "omeryentur",
+        "tables": [
+          "album",
+          "artist",
+          "customer",
+          "employee",
+          "genre",
+          "invoice",
+          "invoiceline",
+          "mediatype",
+          "playlist",
+          "playlisttrack",
+          "track"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-omeryentur-6659",
+          "join3-omeryentur-6758"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_127c75b53504",
+        "db_id": "book_inventory_and_employee_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "book_marks",
+          "books",
+          "companies",
+          "departments",
+          "employees",
+          "leave_requests",
+          "leave_types",
+          "managers",
+          "roles"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 1,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-215",
+          "join3-ds_nl2sql-40"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_2256a3415ad6",
+        "db_id": "gretelai_2256a3415ad6",
+        "source": "gretelai",
+        "tables": [
+          "playlist_songs",
+          "playlists",
+          "songs"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "4": 2
+        },
+        "slice_ids": [
+          "join3-gretelai-12001",
+          "join3-gretelai-20886"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_24d9c264927d",
+        "db_id": "partner_and_customer_relationship_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "audit_logs",
+          "interaction_types",
+          "partner_categories",
+          "partner_interactions",
+          "partner_owners",
+          "partner_performance",
+          "partners",
+          "report_types",
+          "reports",
+          "shipping_pocs",
+          "technical_pocs",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-293",
+          "join3-ds_nl2sql-756"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_294245e1ac72",
+        "db_id": "transportation_logistics_and_quality_assessment",
+        "source": "ds_nl2sql",
+        "tables": [
+          "drivers",
+          "locations",
+          "quality_metrics",
+          "shipment_logs",
+          "shipment_statuses",
+          "shipments",
+          "user_roles",
+          "users",
+          "vehicles"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 1,
+          "6": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-42",
+          "join3-ds_nl2sql-603"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_38e6fdc2e183",
+        "db_id": "air_filter_specifications_and_performance_tracking",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "certifications",
+          "filter_classes",
+          "filter_dimensions",
+          "filter_models",
+          "filter_performance",
+          "filtration_areas",
+          "pocket_numbers",
+          "testing_data",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-14",
+          "join3-ds_nl2sql-1508"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_3f5d58f67d1b",
+        "db_id": "city_and_population_data_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "cities",
+          "city_data_versions",
+          "city_rankings",
+          "counties",
+          "data_sources",
+          "density_history",
+          "population_history",
+          "states",
+          "timezones",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "5": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-599",
+          "join3-ds_nl2sql-6"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_45e342b4d677",
+        "db_id": "statistical_analysis_and_research_methodology",
+        "source": "ds_nl2sql",
+        "tables": [
+          "collaborations",
+          "measurements",
+          "problems",
+          "project_problems",
+          "project_solutions",
+          "projects",
+          "research_designs",
+          "solutions",
+          "statistical_estimates",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1703",
+          "join3-ds_nl2sql-39"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_47d1ed0b1346",
+        "db_id": "omeryentur_47d1ed0b1346",
+        "source": "omeryentur",
+        "tables": [
+          "advisor",
+          "classroom",
+          "course",
+          "department",
+          "instructor",
+          "prereq",
+          "section",
+          "student",
+          "takes",
+          "teaches",
+          "time_slot"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-omeryentur-27949",
+          "join3-omeryentur-36317"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_4b641ab4cc09",
+        "db_id": "omeryentur_4b641ab4cc09",
+        "source": "omeryentur",
+        "tables": [
+          "class",
+          "course",
+          "department",
+          "employee",
+          "enroll",
+          "professor",
+          "student"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 1,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-omeryentur-7884",
+          "join3-omeryentur-7886"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_5b661083620a",
+        "db_id": "team_productivity_and_sales_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "dashboard",
+          "productivity",
+          "productivity_targets",
+          "regions",
+          "roles",
+          "sales",
+          "team_members",
+          "teams"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 1,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1114",
+          "join3-ds_nl2sql-1615"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_5b83eb46b59a",
+        "db_id": "hugo_themes_and_repositories",
+        "source": "ds_nl2sql",
+        "tables": [
+          "authors",
+          "ratings",
+          "repositories",
+          "theme_downloads",
+          "theme_repos",
+          "theme_tags",
+          "themes",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "4": 1,
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-45",
+          "join3-ds_nl2sql-547"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_5da02160f857",
+        "db_id": "omeryentur_5da02160f857",
+        "source": "omeryentur",
+        "tables": [
+          "authors",
+          "authorship",
+          "inst",
+          "papers"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-omeryentur-20624",
+          "join3-omeryentur-20625"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_75cdf55f2d04",
+        "db_id": "gretelai_75cdf55f2d04",
+        "source": "gretelai",
+        "tables": [
+          "departments",
+          "factories",
+          "roles",
+          "workers"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-gretelai-55796",
+          "join3-gretelai-55838"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_7816fc053559",
+        "db_id": "system_monitoring_and_performance_analysis",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "alerts",
+          "cpu_load",
+          "disk_usage",
+          "memory_usage",
+          "network_traffic",
+          "permissions",
+          "reports",
+          "servers",
+          "system_metrics",
+          "user_permissions",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "4": 1,
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1796",
+          "join3-ds_nl2sql-44"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_8884f620e493",
+        "db_id": "real_time_data_monitoring_and_control_systems",
+        "source": "ds_nl2sql",
+        "tables": [
+          "alerts",
+          "data_logs",
+          "equipment",
+          "events",
+          "maintenance_records",
+          "notifications",
+          "roles",
+          "sensor_data",
+          "sensors",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-7",
+          "join3-ds_nl2sql-807"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_962c013b08f6",
+        "db_id": "mortality_rates_by_demographic_group",
+        "source": "ds_nl2sql",
+        "tables": [
+          "data_quality_metrics",
+          "data_sources",
+          "death_types",
+          "demographic_groups",
+          "mortality_rates",
+          "user_activity_logs",
+          "user_permissions",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 1,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1239",
+          "join3-ds_nl2sql-1900"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_af76d5f2a6e8",
+        "db_id": "clothing_size_reference_and_measurement_table",
+        "source": "ds_nl2sql",
+        "tables": [
+          "measurements",
+          "product_sizes",
+          "products",
+          "regions",
+          "size_reference",
+          "size_types"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "4": 1,
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-35",
+          "join3-ds_nl2sql-961"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_be828cad37c8",
+        "db_id": "chess_game_data_analysis_and_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "events",
+          "game_evaluations",
+          "game_stats",
+          "games",
+          "openings",
+          "organizers",
+          "player_stats",
+          "players",
+          "time_controls",
+          "tournament_events",
+          "tournament_players",
+          "tournaments"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "4": 1,
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1017",
+          "join3-ds_nl2sql-1031"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_c2dcf250d063",
+        "db_id": "educational_course_management_and_scheduling_61880",
+        "source": "ds_nl2sql",
+        "tables": [
+          "academic_advisors",
+          "classrooms",
+          "course_feedback",
+          "course_notes",
+          "course_resources",
+          "course_schedules",
+          "course_topics",
+          "courses",
+          "departments",
+          "enrollments",
+          "instructors",
+          "prerequisites",
+          "student_advisors",
+          "student_performance",
+          "student_support_services",
+          "students"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 1,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1073",
+          "join3-ds_nl2sql-583"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_caff86d85b49",
+        "db_id": "educational_group_management_and_enrollment",
+        "source": "ds_nl2sql",
+        "tables": [
+          "courses",
+          "departments",
+          "group_enrollments",
+          "group_history",
+          "group_preferences",
+          "groups",
+          "instructors",
+          "programs",
+          "students",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1403",
+          "join3-ds_nl2sql-1453"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_ccd6b8d4f2f4",
+        "db_id": "government_legislative_and_regulatory_tracking",
+        "source": "ds_nl2sql",
+        "tables": [
+          "action_details",
+          "action_types",
+          "actions",
+          "committees",
+          "document_types",
+          "documents",
+          "meeting_details",
+          "meetings",
+          "results",
+          "system_logs",
+          "users",
+          "watchers"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1700",
+          "join3-ds_nl2sql-876"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_dd9c05186360",
+        "db_id": "electronic_design_automation__eda__configuration_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "architecture_files",
+          "audit_trail",
+          "config_changes",
+          "config_device_speed",
+          "config_files",
+          "config_versions",
+          "configurations",
+          "device_speed_grades",
+          "entity_files",
+          "project_users",
+          "projects",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "4": 1,
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-46",
+          "join3-ds_nl2sql-50"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_e89bd2388160",
+        "db_id": "gretelai_e89bd2388160",
+        "source": "gretelai",
+        "tables": [
+          "captains",
+          "ports",
+          "vessels",
+          "voyages"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-gretelai-15185",
+          "join3-gretelai-42246"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_eb00dd401e09",
+        "db_id": "cancer_tumor_microenvironment_analysis",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "annotations",
+          "cell_compositions",
+          "clinical_outcomes",
+          "patients",
+          "treatment_records",
+          "tumor_samples",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 1,
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1382",
+          "join3-ds_nl2sql-561"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_ef4d0e8bfc6e",
+        "db_id": "public_health_and_mortality_data_analysis",
+        "source": "ds_nl2sql",
+        "tables": [
+          "causes",
+          "counties",
+          "mortality_records",
+          "states"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 1,
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1432",
+          "join3-ds_nl2sql-1674"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_f2104a4bd7a9",
+        "db_id": "hardware_register_and_access_control",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_controls",
+          "register_access_logs",
+          "register_categories",
+          "register_documents",
+          "register_types",
+          "register_versions",
+          "registers",
+          "users"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-472",
+          "join3-ds_nl2sql-836"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_fc54695ef334",
+        "db_id": "pet_adoption_and_management_system",
+        "source": "ds_nl2sql",
+        "tables": [
+          "adopters",
+          "adoption_requests",
+          "expenses",
+          "pet_adoption_history",
+          "pet_behavior_logs",
+          "pet_supplies",
+          "pets",
+          "staff",
+          "staff_schedules",
+          "volunteers"
+        ],
+        "questions": 2,
+        "join_depths": {
+          "3": 2
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1100",
+          "join3-ds_nl2sql-1330"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_02749c21aec9",
+        "db_id": "gretelai_02749c21aec9",
+        "source": "gretelai",
+        "tables": [
+          "ads",
+          "post_topics",
+          "posts",
+          "topics"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-6951"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_051f15ce27a3",
+        "db_id": "music_album_sales_and_certification_tracking",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "albums",
+          "artists",
+          "genres",
+          "sales_by_country",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-571"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_075c8660b58e",
+        "db_id": "gretelai_075c8660b58e",
+        "source": "gretelai",
+        "tables": [
+          "counties",
+          "libraries",
+          "parks",
+          "states"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-70968"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_09f8fcda1007",
+        "db_id": "gretelai_09f8fcda1007",
+        "source": "gretelai",
+        "tables": [
+          "inventory",
+          "menu_items",
+          "orders",
+          "restaurants"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-75260"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_13f3668a1d23",
+        "db_id": "gretelai_a5ab21b483da",
+        "source": "gretelai",
+        "tables": [
+          "billing",
+          "caseregion",
+          "cases",
+          "regions"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-27777"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_1c33e12723d3",
+        "db_id": "gretelai_1c33e12723d3",
+        "source": "gretelai",
+        "tables": [
+          "animals",
+          "community_outreach",
+          "habitats",
+          "species"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-89556"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_1f75b073c6ae",
+        "db_id": "gretelai_1f75b073c6ae",
+        "source": "gretelai",
+        "tables": [
+          "classes",
+          "funding_sources",
+          "workshops"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-90097"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_20d4cfff11b7",
+        "db_id": "gretelai_5e4c9b676add",
+        "source": "gretelai",
+        "tables": [
+          "factories",
+          "materials",
+          "productfactories",
+          "products"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-71993"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_27093f811467",
+        "db_id": "covid_19_case_reporting_and_epidemiological_tracking",
+        "source": "ds_nl2sql",
+        "tables": [
+          "hospitalizations",
+          "vaccinations"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1079"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_356904228ecb",
+        "db_id": "gretelai_356904228ecb",
+        "source": "gretelai",
+        "tables": [
+          "artists",
+          "artwork_periods",
+          "artworks",
+          "periods"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-31352"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_3bf3b8bd2eec",
+        "db_id": "gretelai_3bf3b8bd2eec",
+        "source": "gretelai",
+        "tables": [
+          "consumer_interests",
+          "consumers",
+          "interests"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-37870"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_4534c6989237",
+        "db_id": "flight_scheduling_and_operations_management",
+        "source": "ds_nl2sql",
+        "tables": [
+          "aircraft",
+          "airports",
+          "crew_members",
+          "flight_aircraft",
+          "flight_crew",
+          "flight_delays",
+          "flight_notifications",
+          "flight_status_history",
+          "flights",
+          "system_logs",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-30"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_478812bcdbc2",
+        "db_id": "gretelai_008fd70eb9df",
+        "source": "gretelai",
+        "tables": [
+          "artifacts",
+          "reports",
+          "sites"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-44550"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_4bb30886998b",
+        "db_id": "omeryentur_4bb30886998b",
+        "source": "omeryentur",
+        "tables": [
+          "department",
+          "dependent",
+          "dept_locations",
+          "employee",
+          "project",
+          "works_on"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-omeryentur-31582"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_4e7932e49f38",
+        "db_id": "gretelai_4e7932e49f38",
+        "source": "gretelai",
+        "tables": [
+          "customers",
+          "menu",
+          "orders",
+          "revenue"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-62685"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_528e3f151d51",
+        "db_id": "gretelai_528e3f151d51",
+        "source": "gretelai",
+        "tables": [
+          "exhibitions",
+          "funding_sources",
+          "performances"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-74632"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_55f789eb934d",
+        "db_id": "gretelai_55f789eb934d",
+        "source": "gretelai",
+        "tables": [
+          "tree_habitat_associations",
+          "tree_types",
+          "trees",
+          "wildlife_habitats"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-123"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_66cd60446e89",
+        "db_id": "educational_student_performance_tracking_and_analysis",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "districts",
+          "grades",
+          "interventions",
+          "performance_metrics",
+          "school_performance",
+          "school_types",
+          "schools",
+          "students",
+          "students_performance",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1475"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_6ce27839f61a",
+        "db_id": "model_evaluation_metrics",
+        "source": "ds_nl2sql",
+        "tables": [
+          "experiments",
+          "model_evaluation",
+          "models",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-22"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_6cf9721ba9b9",
+        "db_id": "gretelai_df65a85f94d0",
+        "source": "gretelai",
+        "tables": [
+          "artists",
+          "artworks",
+          "exhibitiontitles",
+          "exhibits"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-6305"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_7609b2b48f01",
+        "db_id": "gretelai_467c8c91bf1e",
+        "source": "gretelai",
+        "tables": [
+          "ecolabels",
+          "farm2table",
+          "productecolabels",
+          "products",
+          "suppliers"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-63100"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_78e78e22febb",
+        "db_id": "gretelai_78e78e22febb",
+        "source": "gretelai",
+        "tables": [
+          "post_topics",
+          "posts",
+          "topics",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-51720"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_84d6fb70acf2",
+        "db_id": "new_york_city_rental_market_and_housing_amenities",
+        "source": "ds_nl2sql",
+        "tables": [
+          "amenities",
+          "analytics",
+          "boroughs",
+          "favorites",
+          "images",
+          "neighborhood_info",
+          "neighborhoods",
+          "notifications",
+          "rental_amenities",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-825"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_884fe3c0ac73",
+        "db_id": "apparel_size_measurement_data",
+        "source": "ds_nl2sql",
+        "tables": [
+          "clothing_item_sizes",
+          "clothing_items",
+          "customer_preferences",
+          "item_categories",
+          "item_sub_categories",
+          "measurements",
+          "sizes"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1449"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_8969d2da2e76",
+        "db_id": "socioeconomic_and_demographic_data_analysis",
+        "source": "ds_nl2sql",
+        "tables": [
+          "demographic_profiles",
+          "educations",
+          "gross_incomes",
+          "income_categories",
+          "individuals",
+          "industries",
+          "labor_market_analyses",
+          "marital_statuses",
+          "native_countries",
+          "occupations",
+          "races",
+          "regions",
+          "relationships",
+          "sexes",
+          "workclasses"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-38"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_8a68622e62b7",
+        "db_id": "gretelai_6bb5a7b75f94",
+        "source": "gretelai",
+        "tables": [
+          "artist",
+          "label",
+          "releases"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-14544"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_8c1b87b8bcfa",
+        "db_id": "gretelai_e987ddb6107a",
+        "source": "gretelai",
+        "tables": [
+          "gamedesign",
+          "gamelibrary",
+          "players",
+          "vrgame"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-97864"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_91b91f7d6021",
+        "db_id": "object_tracking_and_analysis",
+        "source": "ds_nl2sql",
+        "tables": [
+          "features",
+          "locations",
+          "object_alerts",
+          "object_history",
+          "object_locations",
+          "object_maintenance",
+          "object_positions",
+          "object_sensors",
+          "object_types",
+          "objects",
+          "sensor_data",
+          "sensor_types",
+          "user_access",
+          "user_permissions",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1519"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_933b92e3d611",
+        "db_id": "gretelai_933b92e3d611",
+        "source": "gretelai",
+        "tables": [
+          "investments",
+          "investors",
+          "startups"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-43072"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_94d44ba2213c",
+        "db_id": "omeryentur_94d44ba2213c",
+        "source": "omeryentur",
+        "tables": [
+          "church",
+          "people",
+          "wedding"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-omeryentur-25559"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_9a18fd028733",
+        "db_id": "user_information_and_demographics",
+        "source": "ds_nl2sql",
+        "tables": [
+          "password_reset_requests",
+          "security_logs",
+          "user_behavior",
+          "user_login_history",
+          "user_notifications",
+          "user_profiles",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-31"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_9d30fcd5e96b",
+        "db_id": "gretelai_9d30fcd5e96b",
+        "source": "gretelai",
+        "tables": [
+          "countries",
+          "courses",
+          "teacher_courses",
+          "teachers"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-87909"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_a1c044d895d7",
+        "db_id": "gretelai_9dc73acf0055",
+        "source": "gretelai",
+        "tables": [
+          "coal",
+          "gold",
+          "iron",
+          "mine"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-1604"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_a393dc361d10",
+        "db_id": "gretelai_a393dc361d10",
+        "source": "gretelai",
+        "tables": [
+          "ai_chatbots",
+          "ai_recs",
+          "hotels",
+          "virtual_tours"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-39295"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_a3a490c79a23",
+        "db_id": "gretelai_a3a490c79a23",
+        "source": "gretelai",
+        "tables": [
+          "assignments",
+          "programs",
+          "teams",
+          "volunteers"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-36674"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_a661073c4bc0",
+        "db_id": "gretelai_a661073c4bc0",
+        "source": "gretelai",
+        "tables": [
+          "astronaut_missions",
+          "astronauts",
+          "medical_records",
+          "space_missions"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-15595"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_a861200b7b4a",
+        "db_id": "machine_learning_model_training_and_evaluation_878605",
+        "source": "ds_nl2sql",
+        "tables": [
+          "data_sharing",
+          "evaluation_metrics",
+          "model_interactions",
+          "model_sharing",
+          "model_versions",
+          "models",
+          "researcher_permissions",
+          "researchers",
+          "training_data",
+          "version_interactions",
+          "version_sharing"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-32"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_b8ec8f31b661",
+        "db_id": "machine_learning_model_performance_evaluation_319331",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "dataset_versions",
+          "datasets",
+          "evaluation_metrics",
+          "model_configurations",
+          "model_evaluation_metrics",
+          "model_evaluations",
+          "model_versions",
+          "models",
+          "training_data",
+          "training_release_versions",
+          "training_releases",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1800"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_c1cbd161f1b7",
+        "db_id": "pathfinding_and_terrain_analysis_in_virtual_environments",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "iterations",
+          "maps",
+          "pathfind_results",
+          "scenarios",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "4": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-607"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_c581bd5ae031",
+        "db_id": "gretelai_b7cf4b544ea4",
+        "source": "gretelai",
+        "tables": [
+          "artifacts",
+          "historicalcontext",
+          "sites"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-97209"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_c72020fd3299",
+        "db_id": "gretelai_c72020fd3299",
+        "source": "gretelai",
+        "tables": [
+          "retailer_products",
+          "retailers",
+          "supplier_products",
+          "suppliers"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-58469"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_cab118bf6b01",
+        "db_id": "gretelai_cab118bf6b01",
+        "source": "gretelai",
+        "tables": [
+          "fabrics",
+          "garment_manufacturers",
+          "garments",
+          "manufacturers"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-95369"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_cb115149a515",
+        "db_id": "gretelai_cb115149a515",
+        "source": "gretelai",
+        "tables": [
+          "crime_incidents",
+          "emergency_calls",
+          "fire_incidents",
+          "locations"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-88219"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_cb2b42c348d9",
+        "db_id": "gretelai_cb2b42c348d9",
+        "source": "gretelai",
+        "tables": [
+          "construction_workers",
+          "project_types",
+          "worker_projects"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-43505"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_cb88523a9a0f",
+        "db_id": "gretelai_674d444d6a08",
+        "source": "gretelai",
+        "tables": [
+          "calendar",
+          "claims",
+          "fiscalquarter",
+          "policyholders"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-38975"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_d0e1f5dbc8d2",
+        "db_id": "gretelai_d0e1f5dbc8d2",
+        "source": "gretelai",
+        "tables": [
+          "products",
+          "sales",
+          "store_sales",
+          "stores"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-75341"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_deb76721397e",
+        "db_id": "congressional_voting_and_member_performance_tracking",
+        "source": "ds_nl2sql",
+        "tables": [
+          "committee_assignments",
+          "committees",
+          "constituencies",
+          "internal_reports",
+          "legislation",
+          "legislative_history",
+          "members",
+          "missed_votes",
+          "parties",
+          "performance_metrics",
+          "public_access",
+          "sessions",
+          "user_access_logs",
+          "users",
+          "votes"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-60"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_dfba430df62f",
+        "db_id": "gretelai_e48fcce3cd08",
+        "source": "gretelai",
+        "tables": [
+          "donations",
+          "donorprograms",
+          "programcategories",
+          "programs"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-50056"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_e40e7447c30d",
+        "db_id": "omeryentur_e40e7447c30d",
+        "source": "omeryentur",
+        "tables": [
+          "aircraft",
+          "pilot",
+          "pilot_record"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-omeryentur-37244"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_e55415145b82",
+        "db_id": "gretelai_e55415145b82",
+        "source": "gretelai",
+        "tables": [
+          "consumer_preference",
+          "products",
+          "regions",
+          "time"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-26732"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_eff328aae2ce",
+        "db_id": "project_management_and_task_tracking_302025",
+        "source": "ds_nl2sql",
+        "tables": [
+          "member_roles",
+          "projects",
+          "roles",
+          "task_assignments",
+          "task_updates",
+          "tasks",
+          "team_members",
+          "teams",
+          "time_logs"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-51"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_f340f3695b21",
+        "db_id": "survey_data_on_prevention_approaches_and_quality_of_life",
+        "source": "ds_nl2sql",
+        "tables": [
+          "comparisons",
+          "health_conditions",
+          "participant_health_conditions",
+          "participants",
+          "prevention_programs",
+          "survey_responses",
+          "users",
+          "variables"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "5": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-10"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_f5fdbae526bb",
+        "db_id": "omeryentur_f5fdbae526bb",
+        "source": "omeryentur",
+        "tables": [
+          "all_documents",
+          "document_locations",
+          "documents_to_be_destroyed",
+          "employees",
+          "ref_calendar",
+          "ref_document_types",
+          "ref_locations",
+          "roles"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-omeryentur-4981"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_f8c73a23fa0e",
+        "db_id": "sports_league_management_and_statistics_924966",
+        "source": "ds_nl2sql",
+        "tables": [
+          "access_logs",
+          "conferences",
+          "divisions",
+          "injuries",
+          "leagues",
+          "matches",
+          "player_statistics",
+          "players",
+          "standings",
+          "team_statistics",
+          "teams",
+          "transfers",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1174"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_fc4385738c9a",
+        "db_id": "gretelai_7ed2a05d77af",
+        "source": "gretelai",
+        "tables": [
+          "attorneys",
+          "caseattorneys",
+          "cases",
+          "clients"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-79503"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_fe7ca6c04974",
+        "db_id": "gretelai_fe7ca6c04974",
+        "source": "gretelai",
+        "tables": [
+          "customers",
+          "orders",
+          "organic_products",
+          "suppliers"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-47630"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_fed37c9fe091",
+        "db_id": "gretelai_fed37c9fe091",
+        "source": "gretelai",
+        "tables": [
+          "athletes",
+          "divisions",
+          "stats",
+          "teams"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-gretelai-2831"
+        ]
+      },
+      {
+        "component": "join3_hard_structure",
+        "family_id": "fam_ffc7012f217d",
+        "db_id": "nba_player_performance_and_statistics_255236",
+        "source": "ds_nl2sql",
+        "tables": [
+          "coaches",
+          "player_injuries",
+          "players",
+          "seasons",
+          "team_coaches",
+          "teams",
+          "user_access_logs",
+          "user_roles",
+          "users"
+        ],
+        "questions": 1,
+        "join_depths": {
+          "3": 1
+        },
+        "slice_ids": [
+          "join3-ds_nl2sql-1935"
+        ]
+      }
+    ]
+  },
+  "measurement": {
+    "primary": "macro execution accuracy over families: score each family_id on its own denominator, then average the family shares with equal weight",
+    "secondary": [
+      "micro execution accuracy over all rows",
+      "per-family denominators (families.groups[].questions)",
+      "per-source, per-fixture-kind and per-join-depth breakdowns (distribution)"
+    ],
+    "family_field": "family.family_id on every slice row",
+    "expected_answer_per_row": "result_sha256 together with comparison (bag or ordered) and n_rows"
+  },
+  "registration": {
+    "intended_role": "hard-structure (3+-join) component of the internal new-family development set; datasets/internal_new/ and its family manifest belong to task t6 (analyst), which registers this slice there; it is not a rival evaluation set",
+    "component": "join3_hard_structure",
+    "rows": 259,
+    "families": 116,
+    "family_ids": [
+      "fam_63502f59b50e",
+      "fam_f7aba1e50729",
+      "fam_6be26311c5d2",
+      "fam_98f0a4e89cbe",
+      "fam_d779926993d1",
+      "fam_8ca73f39a2c9",
+      "fam_2aca385bb80a",
+      "fam_799fa189df3c",
+      "fam_8409cc530e11",
+      "fam_96fa9f321f95",
+      "fam_0b59f7bc1d31",
+      "fam_0c8449db0cbc",
+      "fam_253c25707334",
+      "fam_26495911d771",
+      "fam_4692d6fe2a7a",
+      "fam_66104b2e05bc",
+      "fam_9822d0b387ed",
+      "fam_a00fef4681ae",
+      "fam_d0cd74486883",
+      "fam_d2de4d4654ba",
+      "fam_225d24e93de1",
+      "fam_41cfee140237",
+      "fam_7268438f51ac",
+      "fam_a1627ef6d852",
+      "fam_abbbc2c20809",
+      "fam_b65597b54bd7",
+      "fam_d6fd7876f005",
+      "fam_dd10a4424b17",
+      "fam_ddc036b9e59c",
+      "fam_0e2133f73b10",
+      "fam_0eef62a3b935",
+      "fam_127c75b53504",
+      "fam_2256a3415ad6",
+      "fam_24d9c264927d",
+      "fam_294245e1ac72",
+      "fam_38e6fdc2e183",
+      "fam_3f5d58f67d1b",
+      "fam_45e342b4d677",
+      "fam_47d1ed0b1346",
+      "fam_4b641ab4cc09",
+      "fam_5b661083620a",
+      "fam_5b83eb46b59a",
+      "fam_5da02160f857",
+      "fam_75cdf55f2d04",
+      "fam_7816fc053559",
+      "fam_8884f620e493",
+      "fam_962c013b08f6",
+      "fam_af76d5f2a6e8",
+      "fam_be828cad37c8",
+      "fam_c2dcf250d063",
+      "fam_caff86d85b49",
+      "fam_ccd6b8d4f2f4",
+      "fam_dd9c05186360",
+      "fam_e89bd2388160",
+      "fam_eb00dd401e09",
+      "fam_ef4d0e8bfc6e",
+      "fam_f2104a4bd7a9",
+      "fam_fc54695ef334",
+      "fam_02749c21aec9",
+      "fam_051f15ce27a3",
+      "fam_075c8660b58e",
+      "fam_09f8fcda1007",
+      "fam_13f3668a1d23",
+      "fam_1c33e12723d3",
+      "fam_1f75b073c6ae",
+      "fam_20d4cfff11b7",
+      "fam_27093f811467",
+      "fam_356904228ecb",
+      "fam_3bf3b8bd2eec",
+      "fam_4534c6989237",
+      "fam_478812bcdbc2",
+      "fam_4bb30886998b",
+      "fam_4e7932e49f38",
+      "fam_528e3f151d51",
+      "fam_55f789eb934d",
+      "fam_66cd60446e89",
+      "fam_6ce27839f61a",
+      "fam_6cf9721ba9b9",
+      "fam_7609b2b48f01",
+      "fam_78e78e22febb",
+      "fam_84d6fb70acf2",
+      "fam_884fe3c0ac73",
+      "fam_8969d2da2e76",
+      "fam_8a68622e62b7",
+      "fam_8c1b87b8bcfa",
+      "fam_91b91f7d6021",
+      "fam_933b92e3d611",
+      "fam_94d44ba2213c",
+      "fam_9a18fd028733",
+      "fam_9d30fcd5e96b",
+      "fam_a1c044d895d7",
+      "fam_a393dc361d10",
+      "fam_a3a490c79a23",
+      "fam_a661073c4bc0",
+      "fam_a861200b7b4a",
+      "fam_b8ec8f31b661",
+      "fam_c1cbd161f1b7",
+      "fam_c581bd5ae031",
+      "fam_c72020fd3299",
+      "fam_cab118bf6b01",
+      "fam_cb115149a515",
+      "fam_cb2b42c348d9",
+      "fam_cb88523a9a0f",
+      "fam_d0e1f5dbc8d2",
+      "fam_deb76721397e",
+      "fam_dfba430df62f",
+      "fam_e40e7447c30d",
+      "fam_e55415145b82",
+      "fam_eff328aae2ce",
+      "fam_f340f3695b21",
+      "fam_f5fdbae526bb",
+      "fam_f8c73a23fa0e",
+      "fam_fc4385738c9a",
+      "fam_fe7ca6c04974",
+      "fam_fed37c9fe091",
+      "fam_ffc7012f217d"
+    ],
+    "artifacts": {
+      "slice": "datasets/join3_slice/slice.jsonl",
+      "manifest": "datasets/join3_slice/manifest.json",
+      "funnel": "datasets/join3_slice/funnel.json"
+    },
+    "slice_sha256": "8122a404de8d8e467844631dba86bae1d8ce4792604007b2715a6491207e08cd"
+  },
+  "registries": {
+    "banned_db_ids": 103,
+    "banned_schema_signatures": 86,
+    "pg_hard_schema_signatures": 12,
+    "external_pool_signatures": 531,
+    "training_file_schema_signatures": 49415,
+    "questions_screened_against": 65544,
+    "registry_counts": {
+      "closed_registry_questions": 1260,
+      "closed_registry_shards": {
+        "internal_valid": 217,
+        "ood_reserved": 876,
+        "external_test": 167
+      },
+      "shard_questions": {
+        "dev217": 217,
+        "ex241": 241,
+        "ood876": 876,
+        "pghard": 96
+      },
+      "synthetic_pipeline_files": [
+        "datasets/join3_synth/smoke_candidates.jsonl"
+      ],
+      "trainable_questions": 63547
+    },
+    "clubdata_tables": [
+      "bookings",
+      "facilities",
+      "members",
+      "recommendeds",
+      "recommenders"
+    ],
+    "trainable_files_with_db_id": [
+      "cluster/sft_all.jsonl",
+      "datasets/mixes/arm_d.jsonl",
+      "datasets/mixes/arm_e.jsonl"
+    ],
+    "source_hashes": {
+      "datasets/splits/schema_family_split.json": "65e6ca1c47060b5c08d7fb7999ff88ee4d848d659e24dafa08f7c7ad2a6cbb02",
+      "repo/datasets/bird_pg_unified/schemas/schema.json": "38a231b54979066d3395d37b098913788eb4a0677f1c48f168c61bad7187c2f6",
+      "data_cache/minidev.zip": "cc48ba16838204e4e214512030cb572eeb5f7bcdd999bae4b9b6ff12ec13b92f",
+      "datasets/pg_hard/questions.jsonl": "429fdaec4ea0c41c24bf79c1acce30bf513149cd7a829a640b20c8f2fe2eccc2",
+      "datasets/pg_hard/gold.jsonl": "ed380a082b2edacc567f7a33865577cbf3ed7fc569f660f399d5a8a45cd2c23e",
+      "datasets/pg_hard/manifest.json": "3734b969e364003f0172d9ed39c02125d0f6680f1a8b5752a13647ce07e01e95",
+      "datasets/splits/eval_questions.jsonl": "7116e0f24b415a0f5ecc73c51da7a06688616a8b1d9209bc379d8049d2126f2f",
+      "bird_pg_unified/data/bird_dev_pg.jsonl": "b333af44f3aa124d90063671713bd5989ef7bc2855caf6480903c424765a38e4",
+      "repo/data/bird_large.json": "54e57841bf5bf14261f6eb886674024be950dfed5b32eff85d6936098d707567",
+      "repo/runs/ood/ood_heldout.json": "32f876bc51cc313425c409a36938e2bd499b0a7727dace442b4130946c8a77c8",
+      "cluster/sft_all.jsonl": "64077299e8bc3f2518a16b2534a878348d93cfed9d1904953fff8306140449ac",
+      "cluster/sft_all_v2.jsonl": "95540b346d1fcee9463e7778b290f789ab4de134cd8156592ff5ecdf69fc6941",
+      "cluster/sft_train.jsonl": "3a214cdfe9c94670d612353bb1dced8b8be6af4a3726d2b39654a9dcb51e8f88",
+      "cluster/sft_synth.jsonl": "c7b0d3e74f6e205af8265a53fd1a78cbc24642e7ff46fff9362a287eb9ca2bde",
+      "datasets/native_pg/train_main.jsonl": "60f3a104c66d32d084b5517fdae810128a5650e2418be73b2f16c333fc04a167",
+      "repo/datasets/bird_pg_unified/data/bird_train_pg.jsonl": "d1ce567fd70d0679f86b09bc9e070714bccd420a227bbd96dacd773d4fab7dce",
+      "repo/datasets/bird_pg_unified/data/synthetic_bird_like.jsonl": "138b7dcdad6b504b7466f0de3a2a21dda772f6cd28ad4af4e01925b5597ece26",
+      "repo/datasets/bird_pg_unified/data/synthetic_cap_unnamed.jsonl": "291443e087cee63b70c742ad5a8ca409ccb604196c58d8f23d9fad8658512861",
+      "repo/datasets/bird_pg_unified/data/synthetic_single_table_extra.jsonl": "18ce8b65be585ca517d365db710dee530417b7348a4af9d46cceb444e76db16c",
+      "datasets/mixes/arm_c.jsonl": "1b6ff9cd13ad2b3d029c8315b98a520033610a0dcad315bd792afdc71b8a072d",
+      "datasets/mixes/arm_d.jsonl": "26aa1dd80362d9b97efe2b939a5489aeb317a0eff2aa316f0ab8c4b3640465cb",
+      "datasets/mixes/arm_e.jsonl": "520637aa7a2825f03680762c3516f7b687a55d3109d0ac63435134d0d58ecb4e",
+      "datasets/join3_synth/smoke_candidates.jsonl": "5e49aa88104b5695405818270174d2263e5ba683d32340e033d5097e2af0b3ff",
+      "datasets/external/omeryentur.jsonl": "7cbb199385fa39673f1365d211824eeb5d6fa30067464388c8905f2229901c91",
+      "datasets/external/gretelai.jsonl": "01ebf515572964bf8d10e9db2d360b736e382cb47fb084e5dea1cd87ad73017b",
+      "datasets/external/pgexercises.jsonl": "031f2321450db3ecb9e3bca4ed0a169382c9540830483819caaaa383fd0f6c8b",
+      "datasets/external/ds_nl2sql.jsonl": "e39188abc4641d81575e4a0c546970ab7c3a7b50e604d5f1cfaad59ccf8e180b"
+    }
+  },
+  "freeze": {
+    "algorithm": "sha256",
+    "slice_sha256": "8122a404de8d8e467844631dba86bae1d8ce4792604007b2715a6491207e08cd",
+    "rows": 259,
+    "per_row_hashes": [
+      "question_sha256",
+      "gold_sha256",
+      "ddl_sha256",
+      "data_sha256",
+      "bag_sha256",
+      "ordered_sha256",
+      "ordered_sha256_run2",
+      "result_sha256"
+    ],
+    "rule": "slice.jsonl is written once per version; any change bumps version and records the previous hash"
+  },
+  "distribution": {
+    "per_source": {
+      "ds_nl2sql": 140,
+      "gretelai": 49,
+      "omeryentur": 70
+    },
+    "per_pool": {
+      "ds_nl2sql_frozen151": 37,
+      "ds_nl2sql_extension": 103,
+      "gretelai_multijoin_heldout": 49,
+      "omeryentur_multijoin_heldout": 70
+    },
+    "join_depth": {
+      "3": 175,
+      "4": 57,
+      "5": 21,
+      "6": 2,
+      "7": 4
+    },
+    "join_depth_outer": {
+      "0": 37,
+      "1": 25,
+      "2": 21,
+      "3": 133,
+      "4": 36,
+      "5": 6,
+      "6": 1
+    },
+    "schemas": 116,
+    "top_schemas": [
+      [
+        "omeryentur_63502f59b50e",
+        17
+      ],
+      [
+        "omeryentur_f7aba1e50729",
+        12
+      ],
+      [
+        "workshop_and_course_management",
+        7
+      ],
+      [
+        "code_snippet_management_and_evaluation",
+        7
+      ],
+      [
+        "omeryentur_98f0a4e89cbe",
+        7
+      ],
+      [
+        "omeryentur_8ca73f39a2c9",
+        6
+      ],
+      [
+        "healthcare_data_management_and_patient_treatment_tracking",
+        5
+      ],
+      [
+        "university_course_scheduling_and_management",
+        5
+      ],
+      [
+        "omeryentur_2aca385bb80a",
+        5
+      ],
+      [
+        "omeryentur_96fa9f321f95",
+        5
+      ],
+      [
+        "construction_material_specifications_and_testing",
+        4
+      ],
+      [
+        "supercomputer_performance_metrics",
+        4
+      ],
+      [
+        "tax_professional_directory_and_service_management",
+        4
+      ],
+      [
+        "stock_market_data_analysis_89457",
+        4
+      ],
+      [
+        "film_production_and_distribution",
+        4
+      ]
+    ],
+    "fixture_kinds": {
+      "sqlite_raise": 140,
+      "shipped_insert_data": 49,
+      "generated_rows": 70
+    },
+    "class_coverage": {
+      "with_aggregation": 213,
+      "with_group_by": 190,
+      "with_cte": 108,
+      "with_subquery": 32,
+      "with_window": 29,
+      "with_lateral": 0,
+      "with_set_operation": 3,
+      "ordered_comparison": 115,
+      "bag_comparison": 144,
+      "with_limit": 42
+    },
+    "structure_classes": {
+      "correlated_subquery": 5,
+      "cte": 108,
+      "group_by": 190,
+      "having": 16,
+      "joins_2plus": 259,
+      "joins_3plus": 259,
+      "joins_any": 259,
+      "set_ops": 3,
+      "subquery": 32,
+      "window": 29
+    },
+    "result_rows_histogram": {
+      "1": 127,
+      "2": 67,
+      "3": 16,
+      "4": 3,
+      "5": 8,
+      "7": 1,
+      "8": 36,
+      "9": 1
+    },
+    "result_rows_ge_3": 65,
+    "result_rows_ge_10": 0,
+    "result_rows_min": 1,
+    "result_rows_max": 9,
+    "result_rows_median": 2
+  },
+  "funnel": {
+    "ds_nl2sql": {
+      "source_postgres_rows": 2218,
+      "candidates_ge3_joins": 746,
+      "databases_with_candidates": 384,
+      "databases_selected": 120,
+      "candidates_after_cap": 339,
+      "candidates_from_frozen151_pool": 37,
+      "candidates_after_contamination_screen": 333,
+      "databases_loaded": 59,
+      "accepted": 140,
+      "rejects": {
+        "schema_matches_pg_hard": 6
+      },
+      "reject_examples": {
+        "schema_matches_pg_hard": [
+          {
+            "sample_id": "ds_nl2sql:1274",
+            "db_id": "apparel_size_measurement_and_inventory_tracking"
+          },
+          {
+            "sample_id": "ds_nl2sql:787",
+            "db_id": "e_commerce_product_management_and_inventory_tracking_41123"
+          },
+          {
+            "sample_id": "ds_nl2sql:733",
+            "db_id": "fashion_and_apparel_sizing_standards_734169"
+          },
+          {
+            "sample_id": "ds_nl2sql:853",
+            "db_id": "fashion_and_apparel_sizing_standards_734169"
+          }
+        ]
+      }
+    },
+    "omeryentur": {
+      "pool_rows_screened": 0,
+      "candidates_ge3_joins": 149,
+      "candidates_after_cap": 149,
+      "accepted": 70,
+      "rejects": {
+        "result_rows_out_of_range": 8,
+        "gold_execution_failed": 10,
+        "schema_matches_bird_or_eval_family": 2
+      },
+      "reject_examples": {
+        "result_rows_out_of_range": [
+          {
+            "sample_id": "omeryentur:train:1204",
+            "rows": 0
+          },
+          {
+            "sample_id": "omeryentur:train:25567",
+            "rows": 0
+          },
+          {
+            "sample_id": "omeryentur:train:25911",
+            "rows": 0
+          },
+          {
+            "sample_id": "omeryentur:train:27049",
+            "rows": 0
+          }
+        ],
+        "gold_execution_failed": [
+          {
+            "sample_id": "omeryentur:train:20605",
+            "error": "CardinalityViolation: more than one row returned by a subquery used as an expression"
+          },
+          {
+            "sample_id": "omeryentur:train:26836",
+            "error": "InvalidTextRepresentation: invalid input syntax for type real: \"Asia\""
+          },
+          {
+            "sample_id": "omeryentur:train:27850",
+            "error": "InvalidTextRepresentation: invalid input syntax for type real: \"A\""
+          },
+          {
+            "sample_id": "omeryentur:train:27857",
+            "error": "InvalidTextRepresentation: invalid input syntax for type real: \"A\""
+          }
+        ],
+        "schema_matches_bird_or_eval_family": [
+          {
+            "sample_id": "omeryentur:train:23962"
+          },
+          {
+            "sample_id": "omeryentur:train:28689"
+          }
+        ]
+      }
+    },
+    "gretelai": {
+      "pool_rows_screened": 0,
+      "candidates_ge3_joins": 114,
+      "candidates_after_cap": 114,
+      "accepted": 49,
+      "rejects": {
+        "gold_execution_failed": 52,
+        "result_rows_out_of_range": 13
+      },
+      "reject_examples": {
+        "gold_execution_failed": [
+          {
+            "sample_id": "gretelai:6175",
+            "error": "DuplicateAlias: table name \"s\" specified more than once"
+          },
+          {
+            "sample_id": "gretelai:28498",
+            "error": "UndefinedColumn: column products.factory_id does not exist\nLINE 1: ...ER JOIN Products ON ProductFactories.factory_id = Products.f...\n                                                             ^"
+          },
+          {
+            "sample_id": "gretelai:28513",
+            "error": "GroupingError: column \"r.name\" must appear in the GROUP BY clause or be used in an aggregate function\nLINE 1: SELECT r.name, AVG(m.price) AS avg_price FROM menu_items AS ...\n               ^"
+          },
+          {
+            "sample_id": "gretelai:28729",
+            "error": "UndefinedTable: relation \"programs\" does not exist\nLINE 1: ...nations AS D ON DP.DonorID = D.DonorID INNER JOIN Programs A...\n                                                             ^"
+          }
+        ],
+        "result_rows_out_of_range": [
+          {
+            "sample_id": "gretelai:4663",
+            "rows": 0
+          },
+          {
+            "sample_id": "gretelai:29287",
+            "rows": 0
+          },
+          {
+            "sample_id": "gretelai:52205",
+            "rows": 0
+          },
+          {
+            "sample_id": "gretelai:44379",
+            "rows": 0
+          }
+        ]
+      }
+    },
+    "slice": {
+      "accepted_before_internal_dedupe": 259,
+      "internal_duplicates_dropped": 0,
+      "accepted": 259
+    }
+  },
+  "artifacts": {
+    "slice.jsonl": {
+      "path": "datasets/join3_slice/slice.jsonl",
+      "sha256": "8122a404de8d8e467844631dba86bae1d8ce4792604007b2715a6491207e08cd",
+      "rows": 259
+    },
+    "funnel.json": {
+      "path": "datasets/join3_slice/funnel.json",
+      "sha256": "eab520a9ba61af8e6fce8a2e490247c04d0a380cf55273f1107cb014ac48fa09"
+    }
+  }
+}

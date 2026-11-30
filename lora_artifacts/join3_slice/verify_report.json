@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "checked_at_rows": 259,
+  "checks": {
+    "artifact_integrity": {
+      "slice_sha256_recomputed": "8122a404de8d8e467844631dba86bae1d8ce4792604007b2715a6491207e08cd",
+      "slice_sha256_frozen": "8122a404de8d8e467844631dba86bae1d8ce4792604007b2715a6491207e08cd",
+      "funnel_sha256_recomputed": "eab520a9ba61af8e6fce8a2e490247c04d0a380cf55273f1107cb014ac48fa09",
+      "funnel_sha256_frozen": "eab520a9ba61af8e6fce8a2e490247c04d0a380cf55273f1107cb014ac48fa09",
+      "manifest_sha256": "4adf478597199cfea4bc3ee0245f65a774624eadf296155956f7ca54376846cc",
+      "rows_in_file": 259,
+      "rows_frozen": 259,
+      "passed": true
+    },
+    "gates": {
+      "rows_checked": 259,
+      "passed": true
+    },
+    "row_hashes": {
+      "rows": 259,
+      "hash_mismatches": [],
+      "passed": true
+    },
+    "fixture_replay": {
+      "rows": 259,
+      "kind_counts": {
+        "sqlite_raise": 140,
+        "shipped_insert_data": 49,
+        "generated_rows": 70
+      },
+      "server": {
+        "engine": "PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1)",
+        "database": "financial"
+      },
+      "source_cache_hashes_match": {
+        "ds_zip": true,
+        "ds_json": true,
+        "omery_parquet": true,
+        "gretelai_parquet": true
+      },
+      "passed": true
+    },
+    "contamination": {
+      "rows": 259,
+      "duplicate_gold_sql": 0,
+      "passed": true,
+      "counts": {
+        "db_id_bans": 0,
+        "schema_bans": 0,
+        "question_bans": 0,
+        "self_overlap": 0,
+        "clubdata_overlap": 0
+      }
+    },
+    "shard_registries": {
+      "shard_question_counts": {
+        "dev217": 217,
+        "ex241": 241,
+        "ood876": 876,
+        "pghard": 96
+      },
+      "passed": true
+    },
+    "manifest_bookkeeping": {
+      "recomputed": {
+        "per_source": {
+          "ds_nl2sql": 140,
+          "gretelai": 49,
+          "omeryentur": 70
+        },
+        "per_pool": {
+          "ds_nl2sql_frozen151": 37,
+          "ds_nl2sql_extension": 103,
+          "gretelai_multijoin_heldout": 49,
+          "omeryentur_multijoin_heldout": 70
+        },
+        "join_depth": {
+          "3": 175,
+          "4": 57,
+          "5": 21,
+          "6": 2,
+          "7": 4
+        },
+        "schemas": 116,
+        "fixture_kinds": {
+          "sqlite_raise": 140,
+          "shipped_insert_data": 49,
+          "generated_rows": 70
+        },
+        "families": 116
+      },
+      "frozen_subset_matched": true,
+      "matched_fields": {
+        "per_source": true,
+        "per_pool": true,
+        "join_depth": true,
+        "schemas": true,
+        "fixture_kinds": true,
+        "families": true,
+        "result_rows_range": true
+      },
+      "families_total": 259,
+      "families_count": 116,
+      "families_total_matches_rows": true,
+      "family_groups_match_rows": true,
+      "passed": true
+    }
+  },
+  "failures": [],
+  "failure_count": 0,
+  "server": {
+    "engine": "PostgreSQL 15.15 (Debian 15.15-1.pgdg13+1)",
+    "database": "financial"
+  },
+  "slice_sha256": "8122a404de8d8e467844631dba86bae1d8ce4792604007b2715a6491207e08cd",
+  "manifest_sha256": "4adf478597199cfea4bc3ee0245f65a774624eadf296155956f7ca54376846cc"
+}
