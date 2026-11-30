@@ -1,0 +1,82 @@
+{
+  "name": "selection_rule_w2",
+  "version": 4,
+  "status": "frozen",
+  "frozen_at_utc": "2026-11-30T18:51:25+00:00",
+  "rule": {
+    "path": "cluster/runs/selection_rule_w2.md",
+    "sha256": "9ecc784d2b5d1c0e29a404f1888bf04a72d23856d634efb2dd7ca2fbd76130de",
+    "bytes": 18612,
+    "mtime_utc": "2026-11-30T18:51:19+00:00"
+  },
+  "changelog": [
+    {
+      "version": 3.0,
+      "note": "initial W2 rule: macro EX over internal_new families, 1 pp ordinary-validation gate, serving budget, family-interval tie-break, comparison contract"
+    },
+    {
+      "version": 3.1,
+      "note": "measured noise-band gain threshold and first flat-curve clause from cluster/runs/sweep/step200_peak_seed_check.md"
+    },
+    {
+      "version": 4.0,
+      "note": "sweep amendment cluster/runs/sweep/rule_v3_proposal.md folded in: flat = range <= 3 answers on the frozen grid, largest exposure selected, an earlier point needs >= 4 answers (>= 1.85 pp) of margin, 'ties go to the cheaper exposure' withdrawn; prospective from the next arm, no retroactive OOD re-score"
+    }
+  ],
+  "internal_new": {
+    "manifest": {
+      "path": "datasets/internal_new/manifest.json",
+      "sha256": "3a598caf2c348ce57ca959ff130c770345dc7902820995e9031db511e2e26eb9"
+    },
+    "families": {
+      "path": "datasets/internal_new/families.json",
+      "sha256": "0aa502d40b564d8125e4afecf98e51b0e05c4837ea49bcdb0a09a1457922860a",
+      "count": 350
+    },
+    "questions": {
+      "path": "datasets/internal_new/questions.jsonl",
+      "sha256": "9d46e147f413e88c17046bdbeae2351f0c71b5d52ad43b120286c8a5d7a323f8",
+      "count": 350
+    },
+    "strata": {
+      "common": 114,
+      "hard": 236
+    },
+    "join3_slice": {
+      "path": "datasets/join3_slice/slice.jsonl",
+      "sha256": "34efdc51c9d260e23318f7e2e0ce66da403ee7b507fd7b84419c9eccd137bd52",
+      "manifest_sha256": "e59d8a44e48e557c210df2c31fdde25d6d74d950accd17a654be6e46a7e5dcdb",
+      "rows_registered": 229,
+      "rows_kept": 227
+    }
+  },
+  "thresholds": {
+    "ordinary_validation_max_drop_pp": 1.0,
+    "ordinary_validation_questions_at_216": 2.16,
+    "operational_max_questions_lost": 2,
+    "dev216_seed_noise_answers": 3,
+    "dev216_seed_noise_pp": 1.39,
+    "flat_curve_max_range_answers": 3,
+    "early_checkpoint_min_margin_answers": 4,
+    "early_checkpoint_min_margin_pp": 1.85,
+    "family_bootstrap": {
+      "resamples": 10000,
+      "seed": 0,
+      "unit": "family",
+      "interval": "95% percentile"
+    }
+  },
+  "freeze_evidence": {
+    "checked_at_utc": "2026-11-30T18:52:26+00:00",
+    "files_searched": 929,
+    "internal_new_id_hits": [],
+    "no_internal_new_predictions_or_scores": true
+  },
+  "prospective_from": "the next wave-1 arm after this freeze; already published numbers keep their checkpoint and are not re-scored on OOD-876",
+  "note": "The rule is pinned into datasets/internal_new/manifest.json (selection_rule.sha256) and must be identical for the first measured arm; any change before that is a new version with a changelog line, after the first run no change is allowed.",
+  "helper_snapshot": {
+    "path": "datasets/internal_new/_join3_helpers_frozen.py",
+    "sha256": "a7485c5c3bb12d77c7d6e588bb40f4b1a62c0c3c5e3c3ba17eacddeedc23e9fd",
+    "note": "byte-copy of the slice builder's helpers so the freeze proof does not depend on a live-edited file"
+  }
+}
