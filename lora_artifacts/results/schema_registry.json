@@ -1,0 +1,4403 @@
+{
+ "generated_at_utc": "2026-11-30T22:22:57+00:00",
+ "source_id": "seeklhy/SynSQL-2.5M",
+ "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+ "license": "Apache-2.0",
+ "schemas": {
+  "academic_curriculum_management_and_assessment": {
+   "db_id": "academic_curriculum_management_and_assessment",
+   "schema_family": "synsql:academic_curriculum_management_and_assessment",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 8,
+   "columns": 48,
+   "foreign_keys": 11,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 142,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "departments",
+    "disciplines",
+    "evaluations",
+    "instructors",
+    "programs",
+    "subject_program_mapping",
+    "subjects",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "agricultural_crop_testing_and_analysis": {
+   "db_id": "agricultural_crop_testing_and_analysis",
+   "schema_family": "synsql:agricultural_crop_testing_and_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 35,
+   "foreign_keys": 5,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 123,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "algorithm_performance_benchmarking": {
+   "db_id": "algorithm_performance_benchmarking",
+   "schema_family": "synsql:algorithm_performance_benchmarking",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 13,
+   "columns": 95,
+   "foreign_keys": 14,
+   "self_references": 0,
+   "max_join_depth": 6,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 151,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "algorithm_versions",
+    "algorithms",
+    "authors",
+    "dataset_versions",
+    "datasets",
+    "experiment_configs",
+    "experiments",
+    "forum_posts",
+    "ratings",
+    "results",
+    "reviews",
+    "users",
+    "workspaces"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "american_football_special_teams_performance_metrics": {
+   "db_id": "american_football_special_teams_performance_metrics",
+   "schema_family": "synsql:american_football_special_teams_performance_metrics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 41,
+   "foreign_keys": 3,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 168,
+   "questions_selected": 17,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "basketball_team_statistics": {
+   "db_id": "basketball_team_statistics",
+   "schema_family": "synsql:basketball_team_statistics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 49,
+   "foreign_keys": 5,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 147,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "behavioral_experiment_and_stimulation_response_tracking": {
+   "db_id": "behavioral_experiment_and_stimulation_response_tracking",
+   "schema_family": "synsql:behavioral_experiment_and_stimulation_response_tracking",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 12,
+   "columns": 74,
+   "foreign_keys": 14,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 160,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "blocks",
+    "choices",
+    "experiments",
+    "participants",
+    "payouts",
+    "permissions",
+    "reaction_times",
+    "stimulation_conditions",
+    "trial_participants",
+    "trials",
+    "user_permissions",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "board_game_information_and_rating_analysis": {
+   "db_id": "board_game_information_and_rating_analysis",
+   "schema_family": "synsql:board_game_information_and_rating_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 9,
+   "columns": 48,
+   "foreign_keys": 3,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 188,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "book_catalog_and_inventory_management": {
+   "db_id": "book_catalog_and_inventory_management",
+   "schema_family": "synsql:book_catalog_and_inventory_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 86,
+   "foreign_keys": 7,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 167,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "authors",
+    "books",
+    "categories",
+    "customers",
+    "inventory",
+    "publishers",
+    "sales"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "book_information_and_rating_platform": {
+   "db_id": "book_information_and_rating_platform",
+   "schema_family": "synsql:book_information_and_rating_platform",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 70,
+   "foreign_keys": 11,
+   "self_references": 2,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 185,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "authors",
+    "books",
+    "genres",
+    "publishers",
+    "ratings",
+    "reviews",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "browser_bookmark_management_system": {
+   "db_id": "browser_bookmark_management_system",
+   "schema_family": "synsql:browser_bookmark_management_system",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 10,
+   "columns": 67,
+   "foreign_keys": 18,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 151,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "access_logs",
+    "bookmark_history",
+    "bookmark_keywords",
+    "bookmark_tags",
+    "bookmarks",
+    "folder_history",
+    "folders",
+    "keywords",
+    "tags",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "business_and_customer_relationship_management": {
+   "db_id": "business_and_customer_relationship_management",
+   "schema_family": "synsql:business_and_customer_relationship_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 40,
+   "foreign_keys": 5,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 155,
+   "questions_selected": 11,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "business_directory_and_contact_management": {
+   "db_id": "business_directory_and_contact_management",
+   "schema_family": "synsql:business_directory_and_contact_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 5,
+   "columns": 49,
+   "foreign_keys": 7,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 161,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "census_and_demographic_data_analysis_446555": {
+   "db_id": "census_and_demographic_data_analysis_446555",
+   "schema_family": "synsql:census_and_demographic_data_analysis_446555",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 3,
+   "columns": 36,
+   "foreign_keys": 9,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 174,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "college_football_statistics_and_analytics": {
+   "db_id": "college_football_statistics_and_analytics",
+   "schema_family": "synsql:college_football_statistics_and_analytics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 52,
+   "foreign_keys": 6,
+   "self_references": 0,
+   "max_join_depth": 5,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 172,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "games",
+    "players",
+    "stat_categories",
+    "statistics",
+    "teams",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "company_performance_and_analytics": {
+   "db_id": "company_performance_and_analytics",
+   "schema_family": "synsql:company_performance_and_analytics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 62,
+   "foreign_keys": 10,
+   "self_references": 3,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 164,
+   "questions_selected": 17,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "access_logs",
+    "categories",
+    "companies",
+    "metric_periods",
+    "metric_types",
+    "performance_metrics",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "content_management_system_for_blogging_platform": {
+   "db_id": "content_management_system_for_blogging_platform",
+   "schema_family": "synsql:content_management_system_for_blogging_platform",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 13,
+   "columns": 84,
+   "foreign_keys": 18,
+   "self_references": 0,
+   "max_join_depth": 6,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 171,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "categories",
+    "comments",
+    "notifications",
+    "post_dislikes",
+    "post_likes",
+    "post_tags",
+    "post_views",
+    "posts",
+    "revisions",
+    "roles",
+    "tags",
+    "user_roles",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "corporate_email_communication_and_data_management": {
+   "db_id": "corporate_email_communication_and_data_management",
+   "schema_family": "synsql:corporate_email_communication_and_data_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 12,
+   "columns": 73,
+   "foreign_keys": 8,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 207,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "covid_19_reporting_and_data_analysis": {
+   "db_id": "covid_19_reporting_and_data_analysis",
+   "schema_family": "synsql:covid_19_reporting_and_data_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 11,
+   "columns": 56,
+   "foreign_keys": 7,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 184,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "cricket_match_data_and_performance_analysis": {
+   "db_id": "cricket_match_data_and_performance_analysis",
+   "schema_family": "synsql:cricket_match_data_and_performance_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 62,
+   "foreign_keys": 12,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 155,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "match_scores",
+    "matches",
+    "players",
+    "teams",
+    "umpires",
+    "venues"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "crime_and_incident_reporting_and_analysis": {
+   "db_id": "crime_and_incident_reporting_and_analysis",
+   "schema_family": "synsql:crime_and_incident_reporting_and_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 21,
+   "columns": 97,
+   "foreign_keys": 28,
+   "self_references": 1,
+   "max_join_depth": 6,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 155,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "crime_categories",
+    "crime_statistics",
+    "divisions",
+    "evidence",
+    "evidence_types",
+    "incident_categories",
+    "incident_locations",
+    "incident_officers",
+    "incident_reports",
+    "incident_subcategories",
+    "incident_suspects",
+    "incident_types",
+    "incident_victims",
+    "incidents",
+    "location_types",
+    "locations",
+    "officers",
+    "police_stations",
+    "suspects",
+    "users",
+    "victims"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "crime_statistics_reporting": {
+   "db_id": "crime_statistics_reporting",
+   "schema_family": "synsql:crime_statistics_reporting",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 45,
+   "foreign_keys": 5,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 181,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "data_partitioning_and_resource_management": {
+   "db_id": "data_partitioning_and_resource_management",
+   "schema_family": "synsql:data_partitioning_and_resource_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 5,
+   "columns": 46,
+   "foreign_keys": 10,
+   "self_references": 2,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 214,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "data_partitions",
+    "partition_history",
+    "partition_levels",
+    "partition_metrics",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "demographic_and_employment_data_analysis": {
+   "db_id": "demographic_and_employment_data_analysis",
+   "schema_family": "synsql:demographic_and_employment_data_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 11,
+   "columns": 58,
+   "foreign_keys": 9,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 148,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "demographic_and_environmental_data_analysis": {
+   "db_id": "demographic_and_environmental_data_analysis",
+   "schema_family": "synsql:demographic_and_environmental_data_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 12,
+   "columns": 109,
+   "foreign_keys": 17,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 133,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "access_logs",
+    "data_preprocessing",
+    "data_visualizations",
+    "dataset_sharing",
+    "dataset_versions",
+    "datasets",
+    "demographic_data",
+    "environmental_data",
+    "machine_learning_models",
+    "regions",
+    "results",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "demographic_data_analysis_610872": {
+   "db_id": "demographic_data_analysis_610872",
+   "schema_family": "synsql:demographic_data_analysis_610872",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 49,
+   "foreign_keys": 8,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 176,
+   "questions_selected": 18,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "digital_content_curation_and_audience_engagement": {
+   "db_id": "digital_content_curation_and_audience_engagement",
+   "schema_family": "synsql:digital_content_curation_and_audience_engagement",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 12,
+   "columns": 76,
+   "foreign_keys": 16,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 194,
+   "questions_selected": 17,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "categories",
+    "comments",
+    "content",
+    "content_tags",
+    "content_views",
+    "likes",
+    "notifications",
+    "roles",
+    "shares",
+    "tags",
+    "user_engagement",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "digital_library_and_journal_management": {
+   "db_id": "digital_library_and_journal_management",
+   "schema_family": "synsql:digital_library_and_journal_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 14,
+   "columns": 98,
+   "foreign_keys": 19,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 126,
+   "questions_selected": 17,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "access_controls",
+    "analytics",
+    "authors",
+    "comments",
+    "content_types",
+    "digital_rights",
+    "editors",
+    "manuscripts",
+    "publication_schedules",
+    "publications",
+    "publishers",
+    "reviewers",
+    "revisions",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "drone_data_collection_and_analytics": {
+   "db_id": "drone_data_collection_and_analytics",
+   "schema_family": "synsql:drone_data_collection_and_analytics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 92,
+   "foreign_keys": 11,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 185,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "data_analysis",
+    "drone_telemetry",
+    "drones",
+    "logs",
+    "maintenance_records",
+    "missions",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "e_commerce_order_management_and_sales_analysis": {
+   "db_id": "e_commerce_order_management_and_sales_analysis",
+   "schema_family": "synsql:e_commerce_order_management_and_sales_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 9,
+   "columns": 93,
+   "foreign_keys": 12,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 131,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "e_commerce_product_management_189359": {
+   "db_id": "e_commerce_product_management_189359",
+   "schema_family": "synsql:e_commerce_product_management_189359",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 11,
+   "columns": 66,
+   "foreign_keys": 9,
+   "self_references": 1,
+   "max_join_depth": 6,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 174,
+   "questions_selected": 11,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "categories",
+    "customers",
+    "inventory",
+    "order_items",
+    "orders",
+    "payments",
+    "product_categories",
+    "products",
+    "shipping",
+    "suppliers",
+    "warehouses"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "e_commerce_user_behavior_analysis": {
+   "db_id": "e_commerce_user_behavior_analysis",
+   "schema_family": "synsql:e_commerce_user_behavior_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 35,
+   "foreign_keys": 3,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 127,
+   "questions_selected": 17,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "educational_program_management": {
+   "db_id": "educational_program_management",
+   "schema_family": "synsql:educational_program_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 54,
+   "foreign_keys": 9,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 156,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "employee_census_data_and_income_analysis": {
+   "db_id": "employee_census_data_and_income_analysis",
+   "schema_family": "synsql:employee_census_data_and_income_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 47,
+   "foreign_keys": 4,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 114,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "employees",
+    "income_data",
+    "native_countries",
+    "targets"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "employee_information_management_475066": {
+   "db_id": "employee_information_management_475066",
+   "schema_family": "synsql:employee_information_management_475066",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 5,
+   "columns": 65,
+   "foreign_keys": 9,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 129,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "contact_informations",
+    "departments",
+    "employee_movements",
+    "employees",
+    "user_roles"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "employee_management_and_hr_database": {
+   "db_id": "employee_management_and_hr_database",
+   "schema_family": "synsql:employee_management_and_hr_database",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 60,
+   "foreign_keys": 11,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 143,
+   "questions_selected": 18,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "access_logs",
+    "departments",
+    "employee_history",
+    "employees",
+    "offices",
+    "positions",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "employee_management_and_human_resources_666416": {
+   "db_id": "employee_management_and_human_resources_666416",
+   "schema_family": "synsql:employee_management_and_human_resources_666416",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 62,
+   "foreign_keys": 10,
+   "self_references": 2,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 143,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "departments",
+    "employee_training",
+    "employees",
+    "locations",
+    "performance_reviews",
+    "titles",
+    "training_courses"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "employee_management_and_scheduling": {
+   "db_id": "employee_management_and_scheduling",
+   "schema_family": "synsql:employee_management_and_scheduling",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 11,
+   "columns": 74,
+   "foreign_keys": 22,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 180,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "areas",
+    "attendance",
+    "departments",
+    "employee_positions",
+    "employees",
+    "job_types",
+    "positions",
+    "routes",
+    "shifts",
+    "users",
+    "work_schedules"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "energy_consumption_patterns_by_country_and_sector": {
+   "db_id": "energy_consumption_patterns_by_country_and_sector",
+   "schema_family": "synsql:energy_consumption_patterns_by_country_and_sector",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 37,
+   "foreign_keys": 4,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 180,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "enterprise_product_sales_and_financial_transactions": {
+   "db_id": "enterprise_product_sales_and_financial_transactions",
+   "schema_family": "synsql:enterprise_product_sales_and_financial_transactions",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 12,
+   "columns": 123,
+   "foreign_keys": 17,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 147,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "currencies",
+    "customers",
+    "invoices",
+    "payments",
+    "products",
+    "regions",
+    "sales",
+    "sales_channel_mapping",
+    "sales_channels",
+    "salespersons",
+    "user_roles",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "entity_management_and_data_integration": {
+   "db_id": "entity_management_and_data_integration",
+   "schema_family": "synsql:entity_management_and_data_integration",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 56,
+   "foreign_keys": 8,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 196,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "access_logs",
+    "data_sources",
+    "entities",
+    "entity_classes",
+    "local_authorities",
+    "queries",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "epidemiological_study_and_statistical_analysis": {
+   "db_id": "epidemiological_study_and_statistical_analysis",
+   "schema_family": "synsql:epidemiological_study_and_statistical_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 66,
+   "foreign_keys": 17,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 160,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "equity_portfolio_management_and_analysis": {
+   "db_id": "equity_portfolio_management_and_analysis",
+   "schema_family": "synsql:equity_portfolio_management_and_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 39,
+   "foreign_keys": 3,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 137,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "event_attendance_and_match_statistics": {
+   "db_id": "event_attendance_and_match_statistics",
+   "schema_family": "synsql:event_attendance_and_match_statistics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 69,
+   "foreign_keys": 14,
+   "self_references": 2,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 169,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "attendees",
+    "event_types",
+    "events",
+    "locations",
+    "match_details",
+    "match_statistics",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "event_ticketing_and_membership_management": {
+   "db_id": "event_ticketing_and_membership_management",
+   "schema_family": "synsql:event_ticketing_and_membership_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 56,
+   "foreign_keys": 9,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 180,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "financial_investment_reporting_and_cost_analysis": {
+   "db_id": "financial_investment_reporting_and_cost_analysis",
+   "schema_family": "synsql:financial_investment_reporting_and_cost_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 64,
+   "foreign_keys": 13,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 188,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "access_logs",
+    "cost_categories",
+    "financial_years",
+    "report_submissions",
+    "sir_cost_details",
+    "standard_investment_reports",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "financial_market_data_and_analysis_863497": {
+   "db_id": "financial_market_data_and_analysis_863497",
+   "schema_family": "synsql:financial_market_data_and_analysis_863497",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 15,
+   "columns": 106,
+   "foreign_keys": 19,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 157,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "alerts",
+    "dashboard_widgets",
+    "dashboards",
+    "exchanges",
+    "instruments",
+    "machine_learning_models",
+    "markets",
+    "model_predictions",
+    "order_book",
+    "orders",
+    "prices",
+    "trades",
+    "user_orders",
+    "user_trades",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "football_player_and_team_management": {
+   "db_id": "football_player_and_team_management",
+   "schema_family": "synsql:football_player_and_team_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 83,
+   "foreign_keys": 8,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 67,
+   "questions_selected": 17,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "player_injuries",
+    "player_stats",
+    "player_suspensions",
+    "player_transfers",
+    "players",
+    "staff",
+    "teams"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "fortune_global_500_company_information_and_performance_metrics": {
+   "db_id": "fortune_global_500_company_information_and_performance_metrics",
+   "schema_family": "synsql:fortune_global_500_company_information_and_performance_metrics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 57,
+   "foreign_keys": 6,
+   "self_references": 2,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 174,
+   "questions_selected": 17,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "garment_measurement_and_sizing": {
+   "db_id": "garment_measurement_and_sizing",
+   "schema_family": "synsql:garment_measurement_and_sizing",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 11,
+   "columns": 74,
+   "foreign_keys": 14,
+   "self_references": 0,
+   "max_join_depth": 6,
+   "topology": [
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 147,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "governmental_scheduling_and_activity_logging": {
+   "db_id": "governmental_scheduling_and_activity_logging",
+   "schema_family": "synsql:governmental_scheduling_and_activity_logging",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 25,
+   "foreign_keys": 3,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 136,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "healthcare_monitoring_and_patient_data_management": {
+   "db_id": "healthcare_monitoring_and_patient_data_management",
+   "schema_family": "synsql:healthcare_monitoring_and_patient_data_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 68,
+   "foreign_keys": 9,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 141,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "higher_education_major_trends_and_statistics": {
+   "db_id": "higher_education_major_trends_and_statistics",
+   "schema_family": "synsql:higher_education_major_trends_and_statistics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 13,
+   "columns": 65,
+   "foreign_keys": 16,
+   "self_references": 0,
+   "max_join_depth": 6,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 212,
+   "questions_selected": 18,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "analysis_tools",
+    "departments",
+    "enrollment_statistics",
+    "graduation_statistics",
+    "historical_data",
+    "institutions",
+    "major_institution",
+    "majors",
+    "majors_trends",
+    "placement_statistics",
+    "reports",
+    "user_access_logs",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "insurance_policy_management_and_analysis": {
+   "db_id": "insurance_policy_management_and_analysis",
+   "schema_family": "synsql:insurance_policy_management_and_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 8,
+   "columns": 68,
+   "foreign_keys": 11,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 174,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "international_cooperation_and_development_projects": {
+   "db_id": "international_cooperation_and_development_projects",
+   "schema_family": "synsql:international_cooperation_and_development_projects",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 59,
+   "foreign_keys": 9,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 145,
+   "questions_selected": 17,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "documents",
+    "project_stakeholders",
+    "projects",
+    "sectors",
+    "stakeholders",
+    "users",
+    "versions"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "invoice_management_and_customer_billing": {
+   "db_id": "invoice_management_and_customer_billing",
+   "schema_family": "synsql:invoice_management_and_customer_billing",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 77,
+   "foreign_keys": 19,
+   "self_references": 2,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 154,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "audit_logs",
+    "customers",
+    "invoice_status",
+    "invoices",
+    "payments",
+    "purchase_orders",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "machine_learning_community_and_content_management": {
+   "db_id": "machine_learning_community_and_content_management",
+   "schema_family": "synsql:machine_learning_community_and_content_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 11,
+   "columns": 91,
+   "foreign_keys": 17,
+   "self_references": 1,
+   "max_join_depth": 5,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 189,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "categories",
+    "comments",
+    "moderator_actions",
+    "moderators",
+    "post_tags",
+    "post_types",
+    "posts",
+    "tags",
+    "user_activity",
+    "users",
+    "votes"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "machine_learning_model_performance_metrics_773034": {
+   "db_id": "machine_learning_model_performance_metrics_773034",
+   "schema_family": "synsql:machine_learning_model_performance_metrics_773034",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 63,
+   "foreign_keys": 14,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 184,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "access_logs",
+    "metric_values",
+    "metrics",
+    "models",
+    "performances",
+    "users",
+    "versions"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "mental_health_data_analysis_and_reporting": {
+   "db_id": "mental_health_data_analysis_and_reporting",
+   "schema_family": "synsql:mental_health_data_analysis_and_reporting",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 12,
+   "columns": 82,
+   "foreign_keys": 9,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 181,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "monthly_sales_or_financial_performance_analysis": {
+   "db_id": "monthly_sales_or_financial_performance_analysis",
+   "schema_family": "synsql:monthly_sales_or_financial_performance_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 5,
+   "columns": 38,
+   "foreign_keys": 4,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 169,
+   "questions_selected": 11,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "movie_and_rating_information": {
+   "db_id": "movie_and_rating_information",
+   "schema_family": "synsql:movie_and_rating_information",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 12,
+   "columns": 57,
+   "foreign_keys": 6,
+   "self_references": 0,
+   "max_join_depth": 5,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 132,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "certificates",
+    "directors",
+    "genres",
+    "movie_directors",
+    "movie_genres",
+    "movie_stars",
+    "movies",
+    "ratings",
+    "reviews",
+    "roles",
+    "stars",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "music_track_listing_and_artist_management": {
+   "db_id": "music_track_listing_and_artist_management",
+   "schema_family": "synsql:music_track_listing_and_artist_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 9,
+   "columns": 61,
+   "foreign_keys": 11,
+   "self_references": 1,
+   "max_join_depth": 5,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 168,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "albums",
+    "artists",
+    "genres",
+    "listening_history",
+    "playlist_tracks",
+    "playlists",
+    "track_genres",
+    "tracks",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "nba_player_statistics_and_award_voting": {
+   "db_id": "nba_player_statistics_and_award_voting",
+   "schema_family": "synsql:nba_player_statistics_and_award_voting",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 9,
+   "columns": 66,
+   "foreign_keys": 10,
+   "self_references": 0,
+   "max_join_depth": 7,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 114,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "award_voting",
+    "awards",
+    "coaches",
+    "games",
+    "players",
+    "seasons",
+    "statistics",
+    "teams",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "numerical_sequence_management": {
+   "db_id": "numerical_sequence_management",
+   "schema_family": "synsql:numerical_sequence_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 52,
+   "foreign_keys": 12,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 207,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "online_community_forum_for_pet_owners_and_animal_rescues": {
+   "db_id": "online_community_forum_for_pet_owners_and_animal_rescues",
+   "schema_family": "synsql:online_community_forum_for_pet_owners_and_animal_rescues",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 15,
+   "columns": 107,
+   "foreign_keys": 19,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 188,
+   "questions_selected": 18,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "admin_settings",
+    "comments",
+    "forums",
+    "messages",
+    "moderation_logs",
+    "notifications",
+    "post_tags",
+    "posts",
+    "reporting",
+    "roles",
+    "tags",
+    "user_actions",
+    "user_profiles",
+    "user_subscriptions",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "online_discussion_and_engagement_analysis_for_health_topics": {
+   "db_id": "online_discussion_and_engagement_analysis_for_health_topics",
+   "schema_family": "synsql:online_discussion_and_engagement_analysis_for_health_topics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 5,
+   "columns": 56,
+   "foreign_keys": 9,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 186,
+   "questions_selected": 18,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "personal_note_management_and_sharing": {
+   "db_id": "personal_note_management_and_sharing",
+   "schema_family": "synsql:personal_note_management_and_sharing",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 47,
+   "foreign_keys": 11,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 171,
+   "questions_selected": 18,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "comments",
+    "likes",
+    "note_shares",
+    "notes",
+    "notifications",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "project_management_and_task_tracking_759567": {
+   "db_id": "project_management_and_task_tracking_759567",
+   "schema_family": "synsql:project_management_and_task_tracking_759567",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 45,
+   "foreign_keys": 10,
+   "self_references": 2,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 149,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "psychological_study_data_tracking": {
+   "db_id": "psychological_study_data_tracking",
+   "schema_family": "synsql:psychological_study_data_tracking",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 62,
+   "foreign_keys": 10,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 111,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "radio_station_licensing_and_broadcast_management": {
+   "db_id": "radio_station_licensing_and_broadcast_management",
+   "schema_family": "synsql:radio_station_licensing_and_broadcast_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 11,
+   "columns": 97,
+   "foreign_keys": 15,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 179,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "audience_reach",
+    "broadcast_complaints",
+    "broadcast_schedules",
+    "broadcasts",
+    "cities",
+    "compliance",
+    "licensing",
+    "radio_stations",
+    "renewal_notifications",
+    "reports",
+    "staff_members"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "real_estate_market_analysis_and_property_valuation_156879": {
+   "db_id": "real_estate_market_analysis_and_property_valuation_156879",
+   "schema_family": "synsql:real_estate_market_analysis_and_property_valuation_156879",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 10,
+   "columns": 63,
+   "foreign_keys": 7,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 133,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "agents",
+    "machine_learning_models",
+    "market_trends",
+    "notifications",
+    "properties",
+    "reports",
+    "sales",
+    "tracts",
+    "user_access_logs",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "retail_sales_and_customer_analytics": {
+   "db_id": "retail_sales_and_customer_analytics",
+   "schema_family": "synsql:retail_sales_and_customer_analytics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 14,
+   "columns": 120,
+   "foreign_keys": 18,
+   "self_references": 0,
+   "max_join_depth": 5,
+   "topology": [
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 189,
+   "questions_selected": 11,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "retail_sales_and_inventory_management_466091": {
+   "db_id": "retail_sales_and_inventory_management_466091",
+   "schema_family": "synsql:retail_sales_and_inventory_management_466091",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 14,
+   "columns": 72,
+   "foreign_keys": 13,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 148,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "categories",
+    "inventory",
+    "inventory_reports",
+    "orders",
+    "product_features",
+    "product_hierarchy",
+    "product_supplier",
+    "product_types",
+    "regions",
+    "sales",
+    "sales_reports",
+    "subcategories",
+    "supplier",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "retail_store_inventory_and_sales_management": {
+   "db_id": "retail_store_inventory_and_sales_management",
+   "schema_family": "synsql:retail_store_inventory_and_sales_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 23,
+   "columns": 152,
+   "foreign_keys": 27,
+   "self_references": 1,
+   "max_join_depth": 6,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 154,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "brands",
+    "countries",
+    "customers",
+    "integration_logs",
+    "inventory_movements",
+    "inventory_reports",
+    "manufacturers",
+    "permissions",
+    "product_categories",
+    "product_reviews",
+    "product_variants",
+    "products",
+    "role_permissions",
+    "roles",
+    "sales",
+    "sales_reports",
+    "store_employees",
+    "store_inventory",
+    "store_transactions",
+    "stores",
+    "suppliers",
+    "system_health",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "sales_performance_tracking_and_analysis": {
+   "db_id": "sales_performance_tracking_and_analysis",
+   "schema_family": "synsql:sales_performance_tracking_and_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 51,
+   "foreign_keys": 7,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 141,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "search_engine_and_web_service_management": {
+   "db_id": "search_engine_and_web_service_management",
+   "schema_family": "synsql:search_engine_and_web_service_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 12,
+   "columns": 67,
+   "foreign_keys": 20,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 172,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "analytics",
+    "availability_zones",
+    "input_encodings",
+    "instant_urls",
+    "logos",
+    "policies",
+    "search_engines",
+    "security_settings",
+    "service_level_agreements",
+    "suggest_urls",
+    "sync_guids",
+    "web_services"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "simulation_command_management_and_tracking": {
+   "db_id": "simulation_command_management_and_tracking",
+   "schema_family": "synsql:simulation_command_management_and_tracking",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 10,
+   "columns": 62,
+   "foreign_keys": 16,
+   "self_references": 2,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 180,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "audit_logs",
+    "command_comments",
+    "command_sequence",
+    "command_types",
+    "command_visibility",
+    "commands",
+    "object_types",
+    "parent_commands",
+    "simulations",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "social_media_analytics_and_user_engagement_692530": {
+   "db_id": "social_media_analytics_and_user_engagement_692530",
+   "schema_family": "synsql:social_media_analytics_and_user_engagement_692530",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 42,
+   "foreign_keys": 5,
+   "self_references": 2,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 182,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "analytics",
+    "engagement",
+    "tweets",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "social_media_data_analysis_and_user_interaction": {
+   "db_id": "social_media_data_analysis_and_user_interaction",
+   "schema_family": "synsql:social_media_data_analysis_and_user_interaction",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 6,
+   "columns": 55,
+   "foreign_keys": 10,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 158,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "content_categories",
+    "favorites",
+    "hashtags",
+    "mentions",
+    "posts",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "software_code_metrics_and_repository_analysis": {
+   "db_id": "software_code_metrics_and_repository_analysis",
+   "schema_family": "synsql:software_code_metrics_and_repository_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 14,
+   "columns": 71,
+   "foreign_keys": 12,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 199,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "code_changes",
+    "code_reviews",
+    "commits",
+    "developers",
+    "issues",
+    "project_code_changes",
+    "project_commits",
+    "project_developers",
+    "project_issues",
+    "project_management",
+    "project_pull_requests",
+    "pull_requests",
+    "repositories",
+    "repository_tags"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "software_project_version_management_and_analytics": {
+   "db_id": "software_project_version_management_and_analytics",
+   "schema_family": "synsql:software_project_version_management_and_analytics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 42,
+   "foreign_keys": 5,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 185,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "software_quality_metrics_and_test_results_management": {
+   "db_id": "software_quality_metrics_and_test_results_management",
+   "schema_family": "synsql:software_quality_metrics_and_test_results_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 59,
+   "foreign_keys": 10,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 164,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "software_release_and_documentation_management": {
+   "db_id": "software_release_and_documentation_management",
+   "schema_family": "synsql:software_release_and_documentation_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 41,
+   "foreign_keys": 7,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 163,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "software_testing_and_continuous_integration": {
+   "db_id": "software_testing_and_continuous_integration",
+   "schema_family": "synsql:software_testing_and_continuous_integration",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 48,
+   "foreign_keys": 7,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 174,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "sports_awards_and_voting_system": {
+   "db_id": "sports_awards_and_voting_system",
+   "schema_family": "synsql:sports_awards_and_voting_system",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 14,
+   "columns": 74,
+   "foreign_keys": 26,
+   "self_references": 0,
+   "max_join_depth": 6,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 181,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "audit_log",
+    "award_history",
+    "award_winners",
+    "award_year",
+    "awards",
+    "categories",
+    "leagues",
+    "nominations",
+    "players",
+    "teams",
+    "voters",
+    "votes",
+    "voting_results",
+    "voting_rules"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "sports_game_play_by_play_and_event_tracking": {
+   "db_id": "sports_game_play_by_play_and_event_tracking",
+   "schema_family": "synsql:sports_game_play_by_play_and_event_tracking",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 72,
+   "foreign_keys": 14,
+   "self_references": 0,
+   "max_join_depth": 5,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 192,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "event_types",
+    "game_events",
+    "games",
+    "players",
+    "teams",
+    "user_roles",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "sports_player_performance_analytics": {
+   "db_id": "sports_player_performance_analytics",
+   "schema_family": "synsql:sports_player_performance_analytics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 89,
+   "foreign_keys": 16,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 60,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "fantasy_leagues",
+    "game_logs",
+    "league_memberships",
+    "players",
+    "positions",
+    "seasons",
+    "teams"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "sports_statistics_and_performance_tracking": {
+   "db_id": "sports_statistics_and_performance_tracking",
+   "schema_family": "synsql:sports_statistics_and_performance_tracking",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 52,
+   "foreign_keys": 7,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 145,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "sports_team_performance_and_attendance_tracking": {
+   "db_id": "sports_team_performance_and_attendance_tracking",
+   "schema_family": "synsql:sports_team_performance_and_attendance_tracking",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 12,
+   "columns": 101,
+   "foreign_keys": 13,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 188,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "attendance",
+    "divisions",
+    "double_plays",
+    "franchises",
+    "game_logs",
+    "games",
+    "leagues",
+    "parks",
+    "performance_stats",
+    "player_stats",
+    "teams",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "sql_function_and_aggregation_operations": {
+   "db_id": "sql_function_and_aggregation_operations",
+   "schema_family": "synsql:sql_function_and_aggregation_operations",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 5,
+   "columns": 65,
+   "foreign_keys": 9,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 172,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "stock_market_analytics": {
+   "db_id": "stock_market_analytics",
+   "schema_family": "synsql:stock_market_analytics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 10,
+   "columns": 62,
+   "foreign_keys": 8,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 175,
+   "questions_selected": 19,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "stock_market_data_and_analytics": {
+   "db_id": "stock_market_data_and_analytics",
+   "schema_family": "synsql:stock_market_data_and_analytics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 13,
+   "columns": 99,
+   "foreign_keys": 12,
+   "self_references": 1,
+   "max_join_depth": 5,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 142,
+   "questions_selected": 20,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "alerts",
+    "analytics",
+    "comments",
+    "news",
+    "portfolio_stocks",
+    "portfolios",
+    "predictions",
+    "reports",
+    "stock_data",
+    "stocks",
+    "transactions",
+    "user_stocks",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "survey_responses_and_public_opinion_analysis": {
+   "db_id": "survey_responses_and_public_opinion_analysis",
+   "schema_family": "synsql:survey_responses_and_public_opinion_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 4,
+   "columns": 38,
+   "foreign_keys": 7,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 156,
+   "questions_selected": 13,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "categories",
+    "responses",
+    "surveys",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "twitter_data_analysis_and_tracking": {
+   "db_id": "twitter_data_analysis_and_tracking",
+   "schema_family": "synsql:twitter_data_analysis_and_tracking",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 9,
+   "columns": 81,
+   "foreign_keys": 13,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 117,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "engagements",
+    "hashtags",
+    "mentions",
+    "replies",
+    "retweets",
+    "tweet_media",
+    "tweets",
+    "urls",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "university_budget_and_expense_management": {
+   "db_id": "university_budget_and_expense_management",
+   "schema_family": "synsql:university_budget_and_expense_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 43,
+   "foreign_keys": 12,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 177,
+   "questions_selected": 12,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "academic_years",
+    "categories",
+    "expenses",
+    "percentage_changes",
+    "subcategories",
+    "subcategory_expenses",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "university_course_management_and_grading_system": {
+   "db_id": "university_course_management_and_grading_system",
+   "schema_family": "synsql:university_course_management_and_grading_system",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 8,
+   "columns": 62,
+   "foreign_keys": 12,
+   "self_references": 2,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "window"
+   ],
+   "questions_available": 127,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "assessments",
+    "back_papers",
+    "courses",
+    "departments",
+    "enrollments",
+    "grades",
+    "students",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "urban_observations_and_engagement_platform": {
+   "db_id": "urban_observations_and_engagement_platform",
+   "schema_family": "synsql:urban_observations_and_engagement_platform",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 9,
+   "columns": 75,
+   "foreign_keys": 14,
+   "self_references": 0,
+   "max_join_depth": 3,
+   "topology": [
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "star",
+    "window"
+   ],
+   "questions_available": 159,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "categories",
+    "comments",
+    "locations",
+    "notifications",
+    "post_actions",
+    "posts",
+    "reports",
+    "users",
+    "votes"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "weapon_inventory_and_capability_management": {
+   "db_id": "weapon_inventory_and_capability_management",
+   "schema_family": "synsql:weapon_inventory_and_capability_management",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 106,
+   "foreign_keys": 7,
+   "self_references": 1,
+   "max_join_depth": 4,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 184,
+   "questions_selected": 14,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "players",
+    "weapon_attributes",
+    "weapon_feedback",
+    "weapon_types",
+    "weapon_usage",
+    "weapon_versions",
+    "weapons"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "weather_data_collection_and_analysis_81046": {
+   "db_id": "weather_data_collection_and_analysis_81046",
+   "schema_family": "synsql:weather_data_collection_and_analysis_81046",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 76,
+   "foreign_keys": 10,
+   "self_references": 0,
+   "max_join_depth": 4,
+   "topology": [
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "window"
+   ],
+   "questions_available": 163,
+   "questions_selected": 15,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "web_application_feature_management_and_analytics": {
+   "db_id": "web_application_feature_management_and_analytics",
+   "schema_family": "synsql:web_application_feature_management_and_analytics",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 9,
+   "columns": 78,
+   "foreign_keys": 18,
+   "self_references": 1,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake",
+    "dense"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 196,
+   "questions_selected": 18,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "feature_categories",
+    "feature_metadata",
+    "feature_performance",
+    "feature_permissions",
+    "feature_relationships",
+    "feature_usage",
+    "feature_versions",
+    "features",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  },
+  "windows_event_log_management_and_analysis": {
+   "db_id": "windows_event_log_management_and_analysis",
+   "schema_family": "synsql:windows_event_log_management_and_analysis",
+   "source_id": "seeklhy/SynSQL-2.5M",
+   "revision": "cca2c84cc3b41afa6b51534762a6a3a4a420baca",
+   "license": "Apache-2.0",
+   "tables": 7,
+   "columns": 60,
+   "foreign_keys": 15,
+   "self_references": 2,
+   "max_join_depth": 3,
+   "topology": [
+    "self_reference",
+    "star",
+    "snowflake"
+   ],
+   "tags": [
+    "aggregate",
+    "multi_hop",
+    "nested",
+    "self_reference",
+    "star",
+    "window"
+   ],
+   "questions_available": 147,
+   "questions_selected": 16,
+   "split": "train",
+   "role": "training",
+   "reserved_for_train": true,
+   "exclude_from": [
+    "internal_new",
+    "pg_hard",
+    "external_test"
+   ],
+   "eval_overlap": false,
+   "eval_overlap_schema": null,
+   "tables_list": [
+    "access_logs",
+    "event_level",
+    "event_messages",
+    "event_sources",
+    "event_types",
+    "parsers",
+    "users"
+   ],
+   "exclusion_note": "this schema family and every derivative (renamed copies, schema versions) is excluded from internal_new, pg_hard and external_test"
+  }
+ },
+ "eval_overlap": 0,
+ "exclude_from": [
+  "internal_new",
+  "pg_hard",
+  "external_test"
+ ],
+ "overlap_check": "selected schema ids and table fingerprints compared against the frozen split manifest and the BIRD schema dump"
+}
