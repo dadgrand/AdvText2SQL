@@ -8,7 +8,8 @@
 | B_real | 38aadfa | 60f3a104 (train_main), real-only 4 112 | 7B instruct | 4925 | H200 1 | measured | `cluster/runs/runB_real.json` |
 | B_mixed | 38aadfa | 60f3a104 | 7B instruct | 4914/4915 preds | H200 | measured | `cluster/runs/runB_mixed7b.json` |
 | C | 38aadfa | 2797a2cf (arm_c) | 7B instruct | 4938 | H200 1 | measured | `cluster/runs/runC_mix_old.json` |
-| W1-14b | — | real-only 4 112 | **Qwen3-14B** (was Qwen2.5-Coder-14B) | cancelled 8961/9005/9006 (old base) | H200 1 | planned (new base) | `cluster/runs/run14B_*` |
+| W1-14b-ref | 38aadfa | real-only 4 112 | Qwen2.5-Coder-14B-Instruct | 9025/9026 | gpu14 | measured (reference) | `cluster/runs/run14B_qwen25coder_*` |
+| W1-14b-qwen3 | — | real-only 4 112 | **Qwen/Qwen3-14B** | 9054/9055 | 1 GPU | running | `cluster/runs/run14B_qwen3_*` |
 | W2-sweep | — | real-only 4 112 | 7B instruct | — | H200 ≤4 | planned | `cluster/runs/sweep_*` |
 | W2-sweep | 38aadfa | real-only 4 112 | 7B instruct | 8953/8955/8956 + 8981/8989/9007 | gpu13/gpu14 | measured | `cluster/runs/sweep_report.md` |
 | W2-sweep-d | — | real-only 4 112 | 7B instruct | 9024 (preempted, cancelled) | gpu14 | not_run (probe ready) | `~/runs/arms/cands_sweep_d/tok87373` |
