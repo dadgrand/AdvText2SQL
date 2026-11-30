@@ -1,0 +1,272 @@
+{
+  "name": "finalist_candidates",
+  "version": 1,
+  "generated_at_utc": "2026-11-30T22:14:31+00:00",
+  "rule": {
+    "path": "FINAL_SELECTION_RULE.md",
+    "sha256": "66479da9958992ce08c1db39ee465ad7240349e1265ba97f286b327b4196bcec"
+  },
+  "metric": "macro EX over 168 internal_new families (primary); micro over 373, hard pass-all over 259, token-limit share beside it",
+  "populations": "internal_new and OOD-811 are separate populations and are never averaged",
+  "rows": [
+    {
+      "arm": "base 7B",
+      "model": "Qwen2.5-Coder-7B-Instruct (untuned)",
+      "dev216": "87/216 = 40.28 %",
+      "ood811": "574/811 = 70.78 %",
+      "internal_macro": 0.328869,
+      "internal_micro": "110/373 = 29.49 %",
+      "hard_pass_all": "51/259 = 19.69 %",
+      "token_limit": "2.41 %",
+      "paired_macro_vs_breal": {
+        "n_paired_questions": 373,
+        "micro_delta": 0.045576,
+        "micro_ci95": [
+          0.005362,
+          0.085791
+        ],
+        "macro_delta": 0.068089,
+        "macro_ci95": [
+          0.010398,
+          0.126333
+        ],
+        "n_paired_families": 168,
+        "b": 38,
+        "c": 21,
+        "mcnemar_exact_p": 0.036343,
+        "primary_unit": "family (rule v6 \u00a72); question-level interval is secondary"
+      },
+      "cost": "7B inference only; cheapest candidate",
+      "source": "cluster/results/internal_new_scores.json; dev/OOD from cluster/results/main_table.md"
+    },
+    {
+      "arm": "B_real (LoRA)",
+      "model": "Qwen2.5-Coder-7B-Instruct + LoRA tok352421",
+      "dev216": "103/216 = 47.69 %",
+      "ood811": "649/811 = 80.02 %",
+      "internal_macro": 0.26078,
+      "internal_micro": "93/373 = 24.93 %",
+      "hard_pass_all": "37/259 = 14.29 %",
+      "token_limit": "1.07 %",
+      "paired_macro_vs_breal": null,
+      "cost": "0.585 GPU-h train (job 4925) + 7B inference",
+      "source": "control; internal cluster/results/internal_new_scores.json"
+    },
+    {
+      "arm": "C (LoRA)",
+      "model": "Qwen2.5-Coder-7B-Instruct + LoRA tok346944",
+      "dev216": "102/216 = 47.22 %",
+      "ood811": "655/811 = 80.76 %",
+      "internal_macro": 0.25677,
+      "internal_micro": "87/373 = 23.32 %",
+      "hard_pass_all": "28/259 = 10.81 %",
+      "token_limit": "1.61 %",
+      "paired_macro_vs_breal": {
+        "n_paired_questions": 373,
+        "micro_delta": -0.016086,
+        "micro_ci95": [
+          -0.042895,
+          0.010724
+        ],
+        "macro_delta": -0.004011,
+        "macro_ci95": [
+          -0.042659,
+          0.035034
+        ],
+        "n_paired_families": 168,
+        "b": 11,
+        "c": 17,
+        "mcnemar_exact_p": 0.344928,
+        "primary_unit": "family (rule v6 \u00a72); question-level interval is secondary"
+      },
+      "cost": "~0.6 GPU-h train + 7B inference",
+      "source": "cluster/results/internal_new_scores.json"
+    },
+    {
+      "arm": "base 14B (Qwen2.5)",
+      "model": "Qwen2.5-Coder-14B-Instruct (untuned, 4-bit)",
+      "dev216": "97/216 = 44.91 %",
+      "ood811": "605/811 = 74.60 %",
+      "internal_macro": 0.037119,
+      "internal_micro": "19/373 = 5.09 % raw; 136/373 = 36.46 % repaired",
+      "hard_pass_all": "4/259 raw; 70/259 repaired",
+      "token_limit": "3.75 %",
+      "paired_macro_vs_breal": {
+        "raw": {
+          "n_paired_questions": 373,
+          "micro_delta": -0.198391,
+          "micro_ci95": [
+            -0.241287,
+            -0.158177
+          ],
+          "macro_delta": -0.223661,
+          "macro_ci95": [
+            -0.282384,
+            -0.168219
+          ],
+          "n_paired_families": 168,
+          "b": 2,
+          "c": 76,
+          "mcnemar_exact_p": 0.0,
+          "primary_unit": "family (rule v6 \u00a72); question-level interval is secondary"
+        },
+        "repaired": {
+          "n_paired_questions": 373,
+          "micro_delta": 0.115282,
+          "micro_ci95": [
+            0.072386,
+            0.158177
+          ],
+          "macro_delta": 0.136937,
+          "macro_ci95": [
+            0.071371,
+            0.202968
+          ],
+          "n_paired_families": 168,
+          "b": 59,
+          "c": 16,
+          "mcnemar_exact_p": 1e-06,
+          "primary_unit": "family (rule v6 \u00a72); question-level interval is secondary"
+        }
+      },
+      "cost": "14B inference only",
+      "source": "repair pass is a separate column and cannot rescue the raw loser (final rule)"
+    },
+    {
+      "arm": "14B ref LoRA (Qwen2.5)",
+      "model": "Qwen2.5-Coder-14B-Instruct + LoRA tok174144 (reference)",
+      "dev216": "123/216 = 56.94 % (selected on dev-216)",
+      "ood811": "626/811 = 77.19 %",
+      "internal_macro": 0.29721,
+      "internal_micro": "107/373 = 28.69 %",
+      "hard_pass_all": "48/259 = 18.53 %",
+      "token_limit": "1.88 %",
+      "paired_macro_vs_breal": {
+        "n_paired_questions": 373,
+        "micro_delta": 0.037534,
+        "micro_ci95": [
+          0.005362,
+          0.069705
+        ],
+        "macro_delta": 0.03643,
+        "macro_ci95": [
+          -0.014272,
+          0.088761
+        ],
+        "n_paired_families": 168,
+        "b": 26,
+        "c": 12,
+        "mcnemar_exact_p": 0.033552,
+        "primary_unit": "family (rule v6 \u00a72); question-level interval is secondary"
+      },
+      "cost": "0.759 GPU-h train + 14B inference",
+      "source": "reference, not a control; dev margin vs largest exposure is exactly 6 answers (at the threshold)"
+    },
+    {
+      "arm": "Qwen3 base",
+      "model": "Qwen/Qwen3-14B (thinking off)",
+      "dev216": "91/216 = 42.13 %",
+      "ood811": "541/811 = 66.71 %",
+      "internal_macro": 0.317413,
+      "internal_micro": "113/373 = 30.29 %",
+      "hard_pass_all": "55/259 = 21.24 %",
+      "token_limit": "3.22 %",
+      "paired_macro_vs_breal": {
+        "n_paired_questions": 373,
+        "micro_delta": 0.053619,
+        "micro_ci95": [
+          0.010724,
+          0.096515
+        ],
+        "macro_delta": 0.056633,
+        "macro_ci95": [
+          -0.000259,
+          0.115934
+        ],
+        "n_paired_families": 168,
+        "b": 45,
+        "c": 25,
+        "mcnemar_exact_p": 0.022463,
+        "primary_unit": "family (rule v6 \u00a72); question-level interval is secondary"
+      },
+      "cost": "14B inference only",
+      "source": "cluster/results/internal_scores_qwen3_verify/report.json; dev/OOD from cluster/eval_reports/qwen3_*"
+    },
+    {
+      "arm": "Qwen3 LoRA (tok352421)",
+      "model": "Qwen/Qwen3-14B + LoRA tok352421 (selected by v4)",
+      "dev216": "116/216 = 53.70 % (selected on dev-216)",
+      "ood811": "PENDING - OOD decode running (job 9092, ~400/876 at freeze of this table)",
+      "internal_macro": 0.254858,
+      "internal_micro": "87/373 = 23.32 %",
+      "hard_pass_all": "36/259 = 13.90 %",
+      "token_limit": "2.14 %",
+      "paired_macro_vs_breal": {
+        "n_paired_questions": 373,
+        "micro_delta": -0.016086,
+        "micro_ci95": [
+          -0.050938,
+          0.021448
+        ],
+        "macro_delta": -0.005922,
+        "macro_ci95": [
+          -0.056878,
+          0.046181
+        ],
+        "n_paired_families": 168,
+        "b": 21,
+        "c": 27,
+        "mcnemar_exact_p": 0.470879,
+        "primary_unit": "family (rule v6 \u00a72); question-level interval is secondary"
+      },
+      "cost": "~0.76 GPU-h train + 14B inference",
+      "source": "cluster/results/internal_scores_qwen3_adapter/report.json; DISQUALIFIED until the OOD column lands (final rule: missing column is not a zero)"
+    },
+    {
+      "arm": "full FT 7B",
+      "model": "Qwen2.5-Coder-7B-Instruct full FT tok174144",
+      "dev216": "107/216 = 49.54 %",
+      "ood811": "621/811 = 76.57 %",
+      "internal_macro": 0.236691,
+      "internal_micro": "80/373 = 21.45 %",
+      "hard_pass_all": "28/259 = 10.81 %",
+      "token_limit": "2.14 %",
+      "paired_macro_vs_breal": {
+        "n_paired_questions": 373,
+        "micro_delta": -0.034853,
+        "micro_ci95": [
+          -0.064343,
+          -0.008043
+        ],
+        "macro_delta": -0.024089,
+        "macro_ci95": [
+          -0.062578,
+          0.013897
+        ],
+        "n_paired_families": 168,
+        "b": 8,
+        "c": 21,
+        "mcnemar_exact_p": 0.02412,
+        "primary_unit": "family (rule v6 \u00a72); question-level interval is secondary"
+      },
+      "cost": "~0.65 GPU-h train + 7B inference",
+      "source": "cluster/results/internal_scores_fullft/report.json"
+    }
+  ],
+  "eligible_all_columns": [
+    "base 7B",
+    "B_real (LoRA)",
+    "C (LoRA)",
+    "base 14B (Qwen2.5)",
+    "14B ref LoRA (Qwen2.5)",
+    "Qwen3 base",
+    "full FT 7B"
+  ],
+  "disqualified_missing_column": [
+    "Qwen3 LoRA (tok352421)"
+  ],
+  "leader_raw": "base 7B (32.89 % macro, 110/373 micro)",
+  "within_noise_tiebreak": "base 7B vs Qwen3 base: family intervals overlap at 0 (+6.81 [1.04,12.63] vs +5.66 [-0.03,11.59] vs B_real); lower cost decides -> base 7B",
+  "excluded_by_repair_rule": "base 14B cannot be rescued by the repair column: it loses raw (19/373 vs 93/373) and the final rule forbids repair rescuing a raw loser",
+  "pending": "Qwen3 LoRA OOD-811 (job 9092) and its closed-set columns; the row is listed but disqualified until OOD lands"
+}
