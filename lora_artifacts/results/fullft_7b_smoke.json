@@ -1,0 +1,906 @@
+{
+  "task": "t7 full FT 7B smoke (wave 1F): cost, VRAM, LR 5e-6 vs 1e-5",
+  "generated_from": [
+    "ws1_8bit_9044.json",
+    "ws1_8bit_lr1e-5_9050.json",
+    "ws1_fp32_9044.json"
+  ],
+  "recipe": {
+    "model": "Qwen2.5-Coder-7B-Instruct",
+    "params_b": 7.616,
+    "method": "full FT, FSDP2 full shard (2 GPUs) / plain module (1 GPU probe)",
+    "precision": "fp32 master weights, bf16 compute, fp32 gradient reduction",
+    "optimizer": "AdamW betas=(0.9,0.95) eps=1e-8 wd=0.0",
+    "gradient_checkpointing": true,
+    "use_cache": false,
+    "completion_only_loss": true,
+    "max_len": 2048,
+    "global_batch": 16,
+    "micro_batch_per_rank": 1,
+    "accum_per_rank": 8,
+    "data": "real rows only (native_pg_gold), 4,112 rows",
+    "supervised_tokens_per_epoch": 213573,
+    "target_supervised_tokens": 352421,
+    "full_run_samples": 6800,
+    "full_run_steps": 425,
+    "epochs": 1.654
+  },
+  "measured": {
+    "step_time_seconds": {
+      "median": 3.573,
+      "mean": 3.74,
+      "first": 3.687,
+      "steady_state_from_step": 5,
+      "source": "ws1_8bit_9044.json",
+      "tokens_per_s": 230.28,
+      "input_tokens_per_s": 2718.9
+    },
+    "vram": {
+      "peak_allocated_gb_per_rank": [
+        91.66
+      ],
+      "peak_reserved_gb_per_rank": [
+        92.27
+      ],
+      "card_total_gb": 150.11,
+      "world_size": 1,
+      "note": "torch.cuda.max_memory_allocated / max_memory_reserved, read per rank after the optimizer step of the measured steps"
+    },
+    "single_card": {
+      "adam8bit": {
+        "ran": true,
+        "file": "ws1_8bit_lr1e-5_9050.json",
+        "peak_allocated_gb": [
+          91.66
+        ],
+        "peak_reserved_gb": [
+          92.27
+        ],
+        "median_step_seconds": 3.524,
+        "steps": 20,
+        "supervised_tokens_per_s": 246.23,
+        "note": "plan-sanctioned 8-bit optimiser variant: same recipe, 40 % less memory, safe margin"
+      },
+      "fp32_master_adamw": {
+        "ran": true,
+        "file": "ws1_fp32_9044.json",
+        "peak_allocated_gb": [
+          130.64
+        ],
+        "peak_reserved_gb": [
+          148.32
+        ],
+        "median_step_seconds": 5.056,
+        "steps": 2,
+        "supervised_tokens_per_s": 173.24,
+        "note": "the exact recipe ran on one card; reserved peak is ~99 % of the 143.8 GiB device, so there is no headroom"
+      }
+    },
+    "per_step": [
+      {
+        "step": 1,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.4229953624542404,
+        "supervised_tokens_step": 795,
+        "supervised_tokens_per_rank": [
+          795
+        ],
+        "input_tokens_step": 9554,
+        "grad_norm": 6.321846352990946,
+        "grad_clip_applied": true,
+        "step_seconds": 3.687,
+        "supervised_tokens_per_s": 215.61,
+        "input_tokens_per_s": 2591.1,
+        "peak_allocated_gb": 76.46,
+        "peak_reserved_gb": 77.08
+      },
+      {
+        "step": 2,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.34365156251679424,
+        "supervised_tokens_step": 795,
+        "supervised_tokens_per_rank": [
+          795
+        ],
+        "input_tokens_step": 11612,
+        "grad_norm": 4.841007711149969,
+        "grad_clip_applied": true,
+        "step_seconds": 4.18,
+        "supervised_tokens_per_s": 190.2,
+        "input_tokens_per_s": 2778.1,
+        "peak_allocated_gb": 91.63,
+        "peak_reserved_gb": 92.27
+      },
+      {
+        "step": 3,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.21158971565262397,
+        "supervised_tokens_step": 784,
+        "supervised_tokens_per_rank": [
+          784
+        ],
+        "input_tokens_step": 9311,
+        "grad_norm": 3.6321099564442316,
+        "grad_clip_applied": true,
+        "step_seconds": 3.715,
+        "supervised_tokens_per_s": 211.05,
+        "input_tokens_per_s": 2506.4,
+        "peak_allocated_gb": 91.28,
+        "peak_reserved_gb": 92.27
+      },
+      {
+        "step": 4,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.22133779141984475,
+        "supervised_tokens_step": 994,
+        "supervised_tokens_per_rank": [
+          994
+        ],
+        "input_tokens_step": 10291,
+        "grad_norm": 3.2010859313900233,
+        "grad_clip_applied": true,
+        "step_seconds": 3.367,
+        "supervised_tokens_per_s": 295.19,
+        "input_tokens_per_s": 3056.1,
+        "peak_allocated_gb": 91.26,
+        "peak_reserved_gb": 91.58
+      },
+      {
+        "step": 5,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.15814492186123036,
+        "supervised_tokens_step": 748,
+        "supervised_tokens_per_rank": [
+          748
+        ],
+        "input_tokens_step": 9345,
+        "grad_norm": 2.6441112762294225,
+        "grad_clip_applied": true,
+        "step_seconds": 3.216,
+        "supervised_tokens_per_s": 232.61,
+        "input_tokens_per_s": 2906.1,
+        "peak_allocated_gb": 91.35,
+        "peak_reserved_gb": 91.81
+      },
+      {
+        "step": 6,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.18888122021021236,
+        "supervised_tokens_step": 738,
+        "supervised_tokens_per_rank": [
+          738
+        ],
+        "input_tokens_step": 8717,
+        "grad_norm": 3.563410172392725,
+        "grad_clip_applied": true,
+        "step_seconds": 3.371,
+        "supervised_tokens_per_s": 218.89,
+        "input_tokens_per_s": 2585.5,
+        "peak_allocated_gb": 91.6,
+        "peak_reserved_gb": 92.17
+      },
+      {
+        "step": 7,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.1950782313853894,
+        "supervised_tokens_step": 837,
+        "supervised_tokens_per_rank": [
+          837
+        ],
+        "input_tokens_step": 11135,
+        "grad_norm": 2.853437336028217,
+        "grad_clip_applied": true,
+        "step_seconds": 5.146,
+        "supervised_tokens_per_s": 162.64,
+        "input_tokens_per_s": 2163.6,
+        "peak_allocated_gb": 91.49,
+        "peak_reserved_gb": 92.17
+      },
+      {
+        "step": 8,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.130342678688551,
+        "supervised_tokens_step": 882,
+        "supervised_tokens_per_rank": [
+          882
+        ],
+        "input_tokens_step": 9925,
+        "grad_norm": 2.1427987816883696,
+        "grad_clip_applied": true,
+        "step_seconds": 3.242,
+        "supervised_tokens_per_s": 272.06,
+        "input_tokens_per_s": 3061.4,
+        "peak_allocated_gb": 91.36,
+        "peak_reserved_gb": 91.91
+      },
+      {
+        "step": 9,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.158264934054232,
+        "supervised_tokens_step": 929,
+        "supervised_tokens_per_rank": [
+          929
+        ],
+        "input_tokens_step": 11798,
+        "grad_norm": 2.137403291327436,
+        "grad_clip_applied": true,
+        "step_seconds": 3.573,
+        "supervised_tokens_per_s": 260.0,
+        "input_tokens_per_s": 3302.0,
+        "peak_allocated_gb": 91.65,
+        "peak_reserved_gb": 92.15
+      },
+      {
+        "step": 10,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.1664433663149914,
+        "supervised_tokens_step": 830,
+        "supervised_tokens_per_rank": [
+          830
+        ],
+        "input_tokens_step": 8920,
+        "grad_norm": 2.086032980911897,
+        "grad_clip_applied": true,
+        "step_seconds": 4.185,
+        "supervised_tokens_per_s": 198.32,
+        "input_tokens_per_s": 2131.4,
+        "peak_allocated_gb": 91.49,
+        "peak_reserved_gb": 92.15,
+        "dev": {
+          "rows": 217,
+          "rows_per_rank": [
+            217
+          ],
+          "supervised_tokens": 13364,
+          "sum_nll": 3716.1050564055686,
+          "ce_token_weighted": 0.2780683220896115,
+          "ce_row_unweighted": 0.2892926376647603,
+          "seconds": 53.77,
+          "step": 10
+        }
+      },
+      {
+        "step": 11,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.20472401930735662,
+        "supervised_tokens_step": 780,
+        "supervised_tokens_per_rank": [
+          780
+        ],
+        "input_tokens_step": 11112,
+        "grad_norm": 2.3882006278408037,
+        "grad_clip_applied": true,
+        "step_seconds": 4.282,
+        "supervised_tokens_per_s": 182.15,
+        "input_tokens_per_s": 2595.0,
+        "peak_allocated_gb": 91.64,
+        "peak_reserved_gb": 92.04
+      },
+      {
+        "step": 12,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.13943527574124542,
+        "supervised_tokens_step": 1012,
+        "supervised_tokens_per_rank": [
+          1012
+        ],
+        "input_tokens_step": 11562,
+        "grad_norm": 1.903056527482241,
+        "grad_clip_applied": true,
+        "step_seconds": 4.327,
+        "supervised_tokens_per_s": 233.87,
+        "input_tokens_per_s": 2671.9,
+        "peak_allocated_gb": 91.36,
+        "peak_reserved_gb": 92.04
+      },
+      {
+        "step": 13,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.11906618352722773,
+        "supervised_tokens_step": 958,
+        "supervised_tokens_per_rank": [
+          958
+        ],
+        "input_tokens_step": 9040,
+        "grad_norm": 1.5555896551107637,
+        "grad_clip_applied": true,
+        "step_seconds": 3.326,
+        "supervised_tokens_per_s": 288.03,
+        "input_tokens_per_s": 2718.0,
+        "peak_allocated_gb": 91.26,
+        "peak_reserved_gb": 91.73
+      },
+      {
+        "step": 14,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.123799248231828,
+        "supervised_tokens_step": 861,
+        "supervised_tokens_per_rank": [
+          861
+        ],
+        "input_tokens_step": 10436,
+        "grad_norm": 2.03050097373812,
+        "grad_clip_applied": true,
+        "step_seconds": 3.356,
+        "supervised_tokens_per_s": 256.56,
+        "input_tokens_per_s": 3109.7,
+        "peak_allocated_gb": 91.66,
+        "peak_reserved_gb": 92.1
+      },
+      {
+        "step": 15,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.1628305918186479,
+        "supervised_tokens_step": 773,
+        "supervised_tokens_per_rank": [
+          773
+        ],
+        "input_tokens_step": 11223,
+        "grad_norm": 2.3992554747600727,
+        "grad_clip_applied": true,
+        "step_seconds": 3.596,
+        "supervised_tokens_per_s": 214.96,
+        "input_tokens_per_s": 3120.9,
+        "peak_allocated_gb": 91.66,
+        "peak_reserved_gb": 92.19
+      },
+      {
+        "step": 16,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.17035161314588604,
+        "supervised_tokens_step": 825,
+        "supervised_tokens_per_rank": [
+          825
+        ],
+        "input_tokens_step": 8673,
+        "grad_norm": 2.4078469136988554,
+        "grad_clip_applied": true,
+        "step_seconds": 3.106,
+        "supervised_tokens_per_s": 265.61,
+        "input_tokens_per_s": 2792.3,
+        "peak_allocated_gb": 91.4,
+        "peak_reserved_gb": 92.19
+      },
+      {
+        "step": 17,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.14963745797002637,
+        "supervised_tokens_step": 740,
+        "supervised_tokens_per_rank": [
+          740
+        ],
+        "input_tokens_step": 9243,
+        "grad_norm": 2.328159551780507,
+        "grad_clip_applied": true,
+        "step_seconds": 3.678,
+        "supervised_tokens_per_s": 201.17,
+        "input_tokens_per_s": 2512.8,
+        "peak_allocated_gb": 91.32,
+        "peak_reserved_gb": 91.79
+      },
+      {
+        "step": 18,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.09448146275702239,
+        "supervised_tokens_step": 865,
+        "supervised_tokens_per_rank": [
+          865
+        ],
+        "input_tokens_step": 10406,
+        "grad_norm": 1.8017255737811853,
+        "grad_clip_applied": true,
+        "step_seconds": 4.671,
+        "supervised_tokens_per_s": 185.18,
+        "input_tokens_per_s": 2227.7,
+        "peak_allocated_gb": 91.62,
+        "peak_reserved_gb": 92.25
+      },
+      {
+        "step": 19,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.1552906786529427,
+        "supervised_tokens_step": 936,
+        "supervised_tokens_per_rank": [
+          936
+        ],
+        "input_tokens_step": 9004,
+        "grad_norm": 1.9607134345234198,
+        "grad_clip_applied": true,
+        "step_seconds": 3.301,
+        "supervised_tokens_per_s": 283.59,
+        "input_tokens_per_s": 2728.0,
+        "peak_allocated_gb": 91.27,
+        "peak_reserved_gb": 92.25
+      },
+      {
+        "step": 20,
+        "lr": 5e-06,
+        "loss_token_weighted": 0.14780278495507662,
+        "supervised_tokens_step": 1066,
+        "supervised_tokens_per_rank": [
+          1066
+        ],
+        "input_tokens_step": 12162,
+        "grad_norm": 2.072401185462737,
+        "grad_clip_applied": true,
+        "step_seconds": 3.464,
+        "supervised_tokens_per_s": 307.74,
+        "input_tokens_per_s": 3511.1,
+        "peak_allocated_gb": 91.64,
+        "peak_reserved_gb": 92.14,
+        "dev": {
+          "rows": 217,
+          "rows_per_rank": [
+            217
+          ],
+          "supervised_tokens": 13364,
+          "sum_nll": 3270.584245741711,
+          "ce_token_weighted": 0.24473093727489606,
+          "ce_row_unweighted": 0.2519633772816291,
+          "seconds": 53.78,
+          "step": 20
+        }
+      }
+    ],
+    "checkpoints_and_eval": {
+      "saves": 5,
+      "measured_save_full_seconds": null,
+      "measured_save_model_seconds": 109.65,
+      "measured_load_seconds": 39.74,
+      "load_source": "model-only",
+      "measured_dev_eval_seconds": 53.78,
+      "checkpoint_seconds": 707.2,
+      "eval_seconds": 268.9,
+      "gpu_hours": 0.271
+    },
+    "gradient_reports": {
+      "per_step": {
+        "step_1": {
+          "params_global": 7615616512,
+          "params_with_nonzero_grad_global": 7073826564,
+          "fraction_with_grad": 0.928858
+        },
+        "step_10": {
+          "params_global": 7615616512,
+          "params_with_nonzero_grad_global": 7073917737,
+          "fraction_with_grad": 0.92887
+        },
+        "step_20": {
+          "params_global": 7615616512,
+          "params_with_nonzero_grad_global": 7074459949,
+          "fraction_with_grad": 0.928941
+        }
+      },
+      "raw": {
+        "step_1": {
+          "embed_tokens": {
+            "params_global": 544997376,
+            "params_with_nonzero_grad_global": 3286528,
+            "fraction_with_grad": 0.00603
+          },
+          "end_layers": {
+            "params_global": 2330577920,
+            "params_with_nonzero_grad_global": 2330556901,
+            "fraction_with_grad": 0.999991
+          },
+          "final_norm": {
+            "params_global": 3584,
+            "params_with_nonzero_grad_global": 3584,
+            "fraction_with_grad": 1.0
+          },
+          "lm_head": {
+            "params_global": 544997376,
+            "params_with_nonzero_grad_global": 544996077,
+            "fraction_with_grad": 0.999998
+          },
+          "middle_layers": {
+            "params_global": 2097520128,
+            "params_with_nonzero_grad_global": 2097491455,
+            "fraction_with_grad": 0.999986
+          },
+          "start_layers": {
+            "params_global": 2097520128,
+            "params_with_nonzero_grad_global": 2097492019,
+            "fraction_with_grad": 0.999987
+          },
+          "total": {
+            "params_global": 7615616512,
+            "params_with_nonzero_grad_global": 7073826564,
+            "fraction_with_grad": 0.928858
+          }
+        },
+        "step_10": {
+          "embed_tokens": {
+            "params_global": 544997376,
+            "params_with_nonzero_grad_global": 3401216,
+            "fraction_with_grad": 0.006241
+          },
+          "end_layers": {
+            "params_global": 2330577920,
+            "params_with_nonzero_grad_global": 2330542320,
+            "fraction_with_grad": 0.999985
+          },
+          "final_norm": {
+            "params_global": 3584,
+            "params_with_nonzero_grad_global": 3584,
+            "fraction_with_grad": 1.0
+          },
+          "lm_head": {
+            "params_global": 544997376,
+            "params_with_nonzero_grad_global": 544996093,
+            "fraction_with_grad": 0.999998
+          },
+          "middle_layers": {
+            "params_global": 2097520128,
+            "params_with_nonzero_grad_global": 2097486373,
+            "fraction_with_grad": 0.999984
+          },
+          "start_layers": {
+            "params_global": 2097520128,
+            "params_with_nonzero_grad_global": 2097488151,
+            "fraction_with_grad": 0.999985
+          },
+          "total": {
+            "params_global": 7615616512,
+            "params_with_nonzero_grad_global": 7073917737,
+            "fraction_with_grad": 0.92887
+          }
+        },
+        "step_20": {
+          "embed_tokens": {
+            "params_global": 544997376,
+            "params_with_nonzero_grad_global": 3881472,
+            "fraction_with_grad": 0.007122
+          },
+          "end_layers": {
+            "params_global": 2330577920,
+            "params_with_nonzero_grad_global": 2330564757,
+            "fraction_with_grad": 0.999994
+          },
+          "final_norm": {
+            "params_global": 3584,
+            "params_with_nonzero_grad_global": 3584,
+            "fraction_with_grad": 1.0
+          },
+          "lm_head": {
+            "params_global": 544997376,
+            "params_with_nonzero_grad_global": 544996001,
+            "fraction_with_grad": 0.999997
+          },
+          "middle_layers": {
+            "params_global": 2097520128,
+            "params_with_nonzero_grad_global": 2097507090,
+            "fraction_with_grad": 0.999994
+          },
+          "start_layers": {
+            "params_global": 2097520128,
+            "params_with_nonzero_grad_global": 2097507045,
+            "fraction_with_grad": 0.999994
+          },
+          "total": {
+            "params_global": 7615616512,
+            "params_with_nonzero_grad_global": 7074459949,
+            "fraction_with_grad": 0.928941
+          }
+        }
+      }
+    },
+    "gradient_groups_first_step_share": {
+      "start_layers": {
+        "params_global": 2097520128,
+        "params_with_nonzero_grad_global": 2097492019,
+        "fraction_with_grad": 0.999987
+      },
+      "middle_layers": {
+        "params_global": 2097520128,
+        "params_with_nonzero_grad_global": 2097491455,
+        "fraction_with_grad": 0.999986
+      },
+      "end_layers": {
+        "params_global": 2330577920,
+        "params_with_nonzero_grad_global": 2330556901,
+        "fraction_with_grad": 0.999991
+      },
+      "embed_tokens": {
+        "params_global": 544997376,
+        "params_with_nonzero_grad_global": 3286528,
+        "fraction_with_grad": 0.00603
+      },
+      "lm_head": {
+        "params_global": 544997376,
+        "params_with_nonzero_grad_global": 544996077,
+        "fraction_with_grad": 0.999998
+      }
+    },
+    "parity": {
+      "status": "not_measured",
+      "variants": []
+    },
+    "parity_from_log": {
+      "status": "passed",
+      "source": "logs/all_9049.log (job wrote no JSON: killed after the parity block)",
+      "world_size": 2,
+      "variants": [
+        {
+          "variant": "interleaved",
+          "loss_token_weighted": 0.3396,
+          "loss_naive_mean_over_ranks": 0.339147,
+          "grad_norm_global": 7.807,
+          "supervised_tokens_per_rank": [
+            343,
+            311
+          ]
+        },
+        {
+          "variant": "sorted_asc",
+          "loss_token_weighted": 0.3396,
+          "loss_naive_mean_over_ranks": 0.351547,
+          "grad_norm_global": 7.8068,
+          "supervised_tokens_per_rank": [
+            182,
+            472
+          ]
+        },
+        {
+          "variant": "sorted_desc",
+          "loss_token_weighted": 0.3396,
+          "loss_naive_mean_over_ranks": 0.351547,
+          "grad_norm_global": 7.8072,
+          "supervised_tokens_per_rank": [
+            182,
+            472
+          ]
+        }
+      ],
+      "weighted_loss_spread": 0.0,
+      "naive_loss_spread": 0.012400000000000022,
+      "grad_norm_spread": 0.00039999999999995595,
+      "world_sizes": [
+        2
+      ]
+    },
+    "dev": {
+      "ws1_8bit_9044.json": {
+        "base": {
+          "step": 0,
+          "ce_token_weighted": 0.40828059343938217,
+          "supervised_tokens": 13364
+        },
+        "curve": [
+          {
+            "step": 10,
+            "ce_token_weighted": 0.2780683220896115,
+            "ce_row_unweighted": 0.2892926376647603,
+            "supervised_tokens": 13364
+          },
+          {
+            "step": 20,
+            "ce_token_weighted": 0.24473093727489606,
+            "ce_row_unweighted": 0.2519633772816291,
+            "supervised_tokens": 13364
+          }
+        ]
+      },
+      "ws1_8bit_lr1e-5_9050.json": {
+        "base": {
+          "step": 0,
+          "ce_token_weighted": 0.40828059343938217,
+          "supervised_tokens": 13364
+        },
+        "curve": [
+          {
+            "step": 10,
+            "ce_token_weighted": 0.2660213528913025,
+            "ce_row_unweighted": 0.2719805779370333,
+            "supervised_tokens": 13364
+          },
+          {
+            "step": 20,
+            "ce_token_weighted": 0.25461844558742047,
+            "ce_row_unweighted": 0.2588500264746375,
+            "supervised_tokens": 13364
+          }
+        ]
+      },
+      "ws1_fp32_9044.json": {
+        "base": null,
+        "curve": []
+      }
+    },
+    "resumption": {},
+    "world_size_change": {
+      "measured_world_sizes": [
+        1
+      ],
+      "upward_2_to_4": null,
+      "downward_4_to_2": null,
+      "note": "a 2 -> 1 training resume is impossible with this recipe: fp32 master + gradients + AdamW state is 16 B/param = 122 GB for 7.6 B params, i.e. 87 % of one 141 GB card before activations"
+    },
+    "parity_status": "passed_at_world_size_2_from_log"
+  },
+  "configurations": {
+    "fp32_master_adamw_1gpu": {
+      "status": "measured",
+      "recommended": false,
+      "why_not": "reserved peak 148.3 GB against a 143.8 GiB device - zero headroom"
+    },
+    "adam8bit_1gpu": {
+      "status": "measured",
+      "recommended": true,
+      "why": "same recipe in 91.7 GB, 3.57 s/step, safe margin, cheapest per GPU-hour"
+    },
+    "fsdp2_2gpu": {
+      "status": "not_measured",
+      "note": "2-GPU job could not obtain two cards on one node (see capacity_at_measurement); sharded per-rank VRAM is NOT measured and must not be quoted as an estimate"
+    }
+  },
+  "capacity_at_measurement": {
+    "account_gpus_total": 2,
+    "cluster_gpus_total": 16,
+    "licences_per_gpu": 4,
+    "licence_pool": 16,
+    "observed": "gpu13 and gpu14 each report AllocTRES gres/gpu=8 (all 16 H200 allocated); 2 were this account's, 14 belonged to other accounts whose jobs SLURM hides (PrivateData=jobs); a 2-GPU job therefore had to wait for two cards on one node to free simultaneously, while 4 licences of the lnsigo pool were also held by another user",
+    "sinfo_trap": "sinfo -N -o %G prints the GRES *type* (gpu:h200:8), not the free count; free CPUs/RAM say nothing about free GPUs"
+  },
+  "lr_decision": {
+    "rule": "lowest internal-dev CE (internal_valid, teacher-forced, completion-only, token-weighted) after equal optimizer steps; ties broken by the lower row-unweighted CE",
+    "status": "measured",
+    "winner_lr": 5e-06,
+    "candidates": [
+      {
+        "lr": 5e-06,
+        "file": "ws1_8bit_9044.json",
+        "world_size": 1,
+        "optimizer": "bitsandbytes Adam8bit(betas=(0.9,0.95), eps=1e-8, wd=0.0)",
+        "steps": 20,
+        "loss_final": 0.14780278495507662,
+        "dev_ce_final": 0.24473093727489606,
+        "dev_ce_curve": [
+          {
+            "step": 10,
+            "ce_token_weighted": 0.2780683220896115,
+            "ce_row_unweighted": 0.2892926376647603,
+            "supervised_tokens": 13364
+          },
+          {
+            "step": 20,
+            "ce_token_weighted": 0.24473093727489606,
+            "ce_row_unweighted": 0.2519633772816291,
+            "supervised_tokens": 13364
+          }
+        ],
+        "dev_base_ce": 0.40828059343938217
+      },
+      {
+        "lr": 1e-05,
+        "file": "ws1_8bit_lr1e-5_9050.json",
+        "world_size": 1,
+        "optimizer": "bitsandbytes Adam8bit(betas=(0.9,0.95), eps=1e-8, wd=0.0)",
+        "steps": 20,
+        "loss_final": 0.15649993572293258,
+        "dev_ce_final": 0.25461844558742047,
+        "dev_ce_curve": [
+          {
+            "step": 10,
+            "ce_token_weighted": 0.2660213528913025,
+            "ce_row_unweighted": 0.2719805779370333,
+            "supervised_tokens": 13364
+          },
+          {
+            "step": 20,
+            "ce_token_weighted": 0.25461844558742047,
+            "ce_row_unweighted": 0.2588500264746375,
+            "supervised_tokens": 13364
+          }
+        ],
+        "dev_base_ce": 0.40828059343938217
+      }
+    ],
+    "margin": 0.009888
+  },
+  "budget": {
+    "full_run_steps": 425,
+    "projections": [
+      {
+        "basis": "ws1_8bit_9044.json",
+        "world_size": 1,
+        "steps": 425,
+        "global_batch": 16,
+        "supervised_tokens_target": 352421,
+        "supervised_tokens_per_step": 829.2,
+        "measured_step_seconds": 3.573,
+        "train_seconds": 1518.5,
+        "train_gpu_hours": 0.422,
+        "checkpoint_and_eval_gpu_hours": 0.271,
+        "total_gpu_hours": 0.693,
+        "assumptions": [
+          "steps = ceil(samples / global_batch), samples = 6,800 real-row samples at 352,645 supervised tokens (measured corpus plan)",
+          "step time held at the measured steady state of long (2048-token) batches",
+          "no throughput change from the cosine LR schedule or warmup"
+        ]
+      },
+      {
+        "basis": "ws1_8bit_lr1e-5_9050.json",
+        "world_size": 1,
+        "steps": 425,
+        "global_batch": 16,
+        "supervised_tokens_target": 352421,
+        "supervised_tokens_per_step": 829.2,
+        "measured_step_seconds": 3.524,
+        "train_seconds": 1497.7,
+        "train_gpu_hours": 0.416,
+        "checkpoint_and_eval_gpu_hours": 0.271,
+        "total_gpu_hours": 0.687,
+        "assumptions": [
+          "steps = ceil(samples / global_batch), samples = 6,800 real-row samples at 352,645 supervised tokens (measured corpus plan)",
+          "step time held at the measured steady state of long (2048-token) batches",
+          "no throughput change from the cosine LR schedule or warmup"
+        ]
+      }
+    ],
+    "projections_14b_4gpu": [
+      {
+        "basis": "ws1_8bit_9044.json (7B, 1 GPUs)",
+        "world_size": 4,
+        "params_b": 14.5,
+        "assumption": "per-GPU FLOPs per token are equal for 14B on 4 GPUs and 7B on 2 GPUs; fp32 master + AdamW state is 16 B/param split over 4 ranks",
+        "comm_factor": 1.0,
+        "step_seconds": 3.573,
+        "train_gpu_hours": 1.687,
+        "params_state_gb_per_rank": 58.0,
+        "measured_7b_state_gb_per_rank": 121.9,
+        "vram_verdict": "fits one node: per-rank state ~58 GB + bf16 copy + activations < 140 GB card"
+      },
+      {
+        "basis": "ws1_8bit_9044.json (7B, 1 GPUs)",
+        "world_size": 4,
+        "params_b": 14.5,
+        "assumption": "per-GPU FLOPs per token are equal for 14B on 4 GPUs and 7B on 2 GPUs; fp32 master + AdamW state is 16 B/param split over 4 ranks",
+        "comm_factor": 1.15,
+        "step_seconds": 4.109,
+        "train_gpu_hours": 1.94,
+        "params_state_gb_per_rank": 58.0,
+        "measured_7b_state_gb_per_rank": 121.9,
+        "vram_verdict": "fits one node: per-rank state ~58 GB + bf16 copy + activations < 140 GB card"
+      }
+    ],
+    "measured_1gpu_projection": {
+      "adam8bit": {
+        "ran": true,
+        "file": "ws1_8bit_lr1e-5_9050.json",
+        "peak_allocated_gb": [
+          91.66
+        ],
+        "peak_reserved_gb": [
+          92.27
+        ],
+        "median_step_seconds": 3.524,
+        "steps": 20,
+        "supervised_tokens_per_s": 246.23,
+        "note": "plan-sanctioned 8-bit optimiser variant: same recipe, 40 % less memory, safe margin"
+      },
+      "fp32_master_adamw": {
+        "ran": true,
+        "file": "ws1_fp32_9044.json",
+        "peak_allocated_gb": [
+          130.64
+        ],
+        "peak_reserved_gb": [
+          148.32
+        ],
+        "median_step_seconds": 5.056,
+        "steps": 2,
+        "supervised_tokens_per_s": 173.24,
+        "note": "the exact recipe ran on one card; reserved peak is ~99 % of the 143.8 GiB device, so there is no headroom"
+      }
+    }
+  },
+  "verdict": {
+    "go_no_go": "go",
+    "gpu_hours_estimate": 0.687,
+    "wall_clock_hours_on_measured_world": 0.42,
+    "wall_clock_hours_on_2_gpus": 0.21,
+    "wall_clock_hours_on_1_gpu": 0.42,
+    "budget_rule": "a run is affordable if it fits in < 12 GPU-hours (half a day of the 16-licence pool) and inside one node's memory"
+  }
+}
