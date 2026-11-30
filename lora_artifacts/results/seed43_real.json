@@ -1,0 +1,195 @@
+{
+  "run": "seed43_real",
+  "partial": true,
+  "label": "diagnostic seed repeat of the real-only baseline (B_real), seed 43 \u2014 PARTIAL",
+  "reason": "the training job was preempted three times (5:18, 15:34, 8:01) and never finished; only the checkpoints saved by completed training segments are scored here",
+  "rule": {
+    "version": 2,
+    "sha256": "5cb3aa8717ba1340f66635762e50d2f4f2155007ec24bc95ecc1f9bbca6648c2",
+    "selection_shard": "dev216",
+    "selection_label": "selected on this shard",
+    "confirmation_shard": "ood876",
+    "confirmation_label": "confirmation only, never used for selection"
+  },
+  "seed42_curve": {
+    "87373": {
+      "correct": 94,
+      "n": 216,
+      "percent": 43.51851851851852,
+      "predictions": "runB_real_cand105_dev217_breal_tok.json"
+    },
+    "174144": {
+      "correct": 95,
+      "n": 216,
+      "percent": 43.98148148148148,
+      "predictions": "runB_real_cand210_dev217_breal_tok.json"
+    },
+    "260983": {
+      "correct": 100,
+      "n": 216,
+      "percent": 46.2962962962963,
+      "predictions": "runB_real_cand315_dev217_breal_tok.json"
+    },
+    "346944": {
+      "correct": 102,
+      "n": 216,
+      "percent": 47.22222222222222,
+      "predictions": "runB_real_cand418_dev217_breal_tok.json"
+    },
+    "352421": {
+      "correct": 103,
+      "n": 216,
+      "percent": 47.68518518518518,
+      "predictions": "runB_real_cand425_dev217_breal_tok.json"
+    }
+  },
+  "seed43_curve_partial": [
+    {
+      "grid_point": 87373,
+      "checkpoint": "tok87373",
+      "step": "106",
+      "seed43": {
+        "correct": 89,
+        "n": 216,
+        "percent": 41.2037037037037,
+        "wilson95": [
+          0.34849258046976905,
+          0.4786555826047938
+        ],
+        "denominator": "gold_executable"
+      },
+      "seed42_same_exposure": {
+        "correct": 94,
+        "n": 216,
+        "percent": 43.51851851851852,
+        "predictions": "runB_real_cand105_dev217_breal_tok.json"
+      },
+      "seed43_paired_vs_seed42_same_exposure": {
+        "n_paired": 216,
+        "b": 8,
+        "c": 13,
+        "delta_ex": -0.023148148148148147,
+        "bootstrap95": [
+          -0.06481481481481481,
+          0.018518518518518517
+        ],
+        "mcnemar_exact_p": 0.38331031799316406,
+        "denominator": "paired_cases",
+        "denominator_definition": "ids present in both files whose native gold executed (one case per question id, resampled by question id)",
+        "delta_pp": -2.315,
+        "bootstrap95_pp": [
+          -6.481,
+          1.852
+        ]
+      },
+      "predictions": "/home/stonemonkey/Documents/TalentHub/research/advtext2sql/cluster/runs/preds/sweep_seed43_dev217_cand106_b1.json",
+      "serving": {
+        "present": true,
+        "rows": 217,
+        "decoding": {
+          "do_sample": false,
+          "num_beams": 1,
+          "temperature": null,
+          "top_p": null,
+          "repetition_penalty": 1.0,
+          "max_new_tokens": 256,
+          "stop": "<|im_end|>",
+          "batch_size": 1,
+          "padding_side": "left",
+          "prompt_max_len": null,
+          "repair": "none: the assistant turn is kept verbatim (only the <|im_end|> stop token and surrounding whitespace are removed); no SQL repair, no fence stripping"
+        },
+        "adapter": "/home/dadgrand/runs/arms/cands_sweep_seed43/tok87373",
+        "adapter_sha256": null,
+        "step": "106"
+      },
+      "adapter_sha256": null
+    },
+    {
+      "grid_point": 174144,
+      "checkpoint": "tok174144",
+      "step": "210",
+      "seed43": {
+        "correct": 92,
+        "n": 216,
+        "percent": 42.592592592592595,
+        "wilson95": [
+          0.3618426102593388,
+          0.49259794811924046
+        ],
+        "denominator": "gold_executable"
+      },
+      "seed42_same_exposure": {
+        "correct": 95,
+        "n": 216,
+        "percent": 43.98148148148148,
+        "predictions": "runB_real_cand210_dev217_breal_tok.json"
+      },
+      "seed43_paired_vs_seed42_same_exposure": {
+        "n_paired": 216,
+        "b": 9,
+        "c": 12,
+        "delta_ex": -0.013888888888888888,
+        "bootstrap95": [
+          -0.05555555555555555,
+          0.027777777777777776
+        ],
+        "mcnemar_exact_p": 0.6636238098144531,
+        "denominator": "paired_cases",
+        "denominator_definition": "ids present in both files whose native gold executed (one case per question id, resampled by question id)",
+        "delta_pp": -1.389,
+        "bootstrap95_pp": [
+          -5.556,
+          2.778
+        ]
+      },
+      "predictions": "/home/stonemonkey/Documents/TalentHub/research/advtext2sql/cluster/runs/preds/sweep_seed43_dev217_cand210_b1.json",
+      "serving": {
+        "present": true,
+        "rows": 217,
+        "decoding": {
+          "do_sample": false,
+          "num_beams": 1,
+          "temperature": null,
+          "top_p": null,
+          "repetition_penalty": 1.0,
+          "max_new_tokens": 256,
+          "stop": "<|im_end|>",
+          "batch_size": 1,
+          "padding_side": "left",
+          "prompt_max_len": null,
+          "repair": "none: the assistant turn is kept verbatim (only the <|im_end|> stop token and surrounding whitespace are removed); no SQL repair, no fence stripping"
+        },
+        "adapter": "/home/dadgrand/runs/arms/cands_sweep_seed43/tok174144",
+        "adapter_sha256": null,
+        "step": "210"
+      },
+      "adapter_sha256": null
+    }
+  ],
+  "curve_table": {
+    "grid_points_scored": [
+      87373,
+      174144
+    ],
+    "grid_points_missing": [
+      260983,
+      346944,
+      352421
+    ],
+    "seed43_answers": [
+      89,
+      92
+    ],
+    "seed42_answers": [
+      94,
+      95
+    ]
+  },
+  "seed_noise_band_partial": {
+    "points": 2,
+    "max_answers": 5,
+    "max_pp": 2.315,
+    "statement": "over the 2 exposures measured, changing only the seed moves a real-only checkpoint by at most 5 answers of 216 (2.31 pp); the full five-point band needs the remaining checkpoints (260983, 346944, 352421)"
+  }
+}
