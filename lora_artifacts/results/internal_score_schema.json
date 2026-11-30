@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://advtext2sql.local/schema/internal_score_report.v1.json",
+  "title": "internal_new score report (cluster/score_internal.py)",
+  "description": "Machine-readable output of the frozen-family scorer. Macro EX over families is the primary metric (selection rule v4 §2); micro EX and both bootstrap intervals are reported beside it. Every per-question record is written to ledger_<set>.jsonl.",
+  "type": "object",
+  "required": ["tool", "version", "schema_version", "generated_at_utc", "contract", "inputs", "sets"],
+  "properties": {
+    "tool": {"const": "cluster.score_internal"},
+    "version": {"type": "integer"},
+    "schema_version": {"const": 1},
+    "generated_at_utc": {"type": "string", "format": "date-time"},
+    "contract": {
+      "type": "object",
+      "required": ["comparison", "gold_policy", "primary_metric", "uncertainty_primary_unit"],
+      "properties": {
+        "comparison": {
+          "type": "object",
+          "required": ["null", "ordering", "duplicates", "timezone", "numeric"],
+          "properties": {
+            "null": {"type": "string"},
+            "ordering": {"type": "string"},
+            "duplicates": {"type": "string"},
+            "timezone": {"type": "string"},
+            "numeric": {"type": "string"}
+          }
+        },
+        "gold_policy": {"type": "string"},
+        "serving": {"type": "string"},
+        "primary_metric": {"const": "macro EX over families (rule v4 §2)"},
+        "uncertainty_primary_unit": {"const": "family"}
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["manifest", "questions", "families"],
+      "properties": {
+        "manifest": {"$ref": "#/$defs/hashedFile"},
+        "questions": {"$ref": "#/$defs/hashedCount"},
+        "families": {"$ref": "#/$defs/hashedCount"}
+      }
+    },
+    "sets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["predictions", "micro", "macro", "families", "by_stratum", "error_counts",
+                     "wrong", "hard_pass_all", "alternative_sql", "denominators", "bootstrap",
+                     "token_limit_share"],
+        "properties": {
+          "predictions": {"$ref": "#/$defs/hashedFile"},
+          "micro": {
+            "type": "object",
+            "required": ["correct", "n", "value", "percent", "wilson95", "denominator"],
+            "properties": {
+              "correct": {"type": "integer", "minimum": 0},
+              "n": {"type": "integer", "minimum": 0},
+              "value": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+              "percent": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+              "wilson95": {"type": ["array", "null"], "items": {"type": "number"}},
+              "denominator": {"const": "gold_executable_questions"}
+            }
+          },
+          "macro": {
+            "type": "object",
+            "required": ["value", "percent", "n_families", "denominator"],
+            "properties": {
+              "value": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+              "percent": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+              "n_families": {"type": "integer", "minimum": 0},
+              "families_with_questions": {"type": "integer"},
+              "denominator": {"const": "families_with_gold_executable_questions"},
+              "definition": {"type": "string"}
+            }
+          },
+          "families": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["family_id", "db_id", "n_questions", "gold_executable", "correct", "ex"],
+              "properties": {
+                "family_id": {"type": "string"},
+                "db_id": {"type": "string"},
+                "source": {"type": "string"},
+                "n_questions": {"type": "integer"},
+                "gold_executable": {"type": "integer"},
+                "correct": {"type": "integer"},
+                "ex": {"type": ["number", "null"]},
+                "n_common": {"type": "integer"},
+                "n_hard": {"type": "integer"},
+                "questions": {"type": "array", "items": {"type": "string"}},
+                "error_counts": {"type": "object", "additionalProperties": {"type": "integer"}}
+              }
+            }
+          },
+          "by_stratum": {
+            "type": "object",
+            "required": ["common", "hard"],
+            "additionalProperties": {
+              "type": "object",
+              "required": ["n_questions", "correct", "micro", "macro", "families"],
+              "properties": {
+                "n_questions": {"type": "integer"},
+                "correct": {"type": "integer"},
+                "micro": {"type": ["number", "null"]},
+                "macro": {"type": ["number", "null"]},
+                "families": {"type": "integer"},
+                "hard_pass_all": {"type": ["object", "null"]}
+              }
+            }
+          },
+          "error_counts": {
+            "type": "object",
+            "required": ["schema", "grain/fan-out", "join", "predicate/date", "aggregate",
+                          "tie policy", "json", "dialect", "other"],
+            "additionalProperties": {"type": "integer", "minimum": 0}
+          },
+          "wrong": {
+            "type": "object",
+            "required": ["executed_wrong", "not_executed"],
+            "properties": {"executed_wrong": {"type": "integer"}, "not_executed": {"type": "integer"}}
+          },
+          "hard_pass_all": {
+            "type": "object",
+            "required": ["correct", "n", "value", "definition", "probes_per_question"],
+            "properties": {
+              "correct": {"type": "integer"},
+              "n": {"type": "integer"},
+              "value": {"type": ["number", "null"]},
+              "definition": {"type": "string"},
+              "probes_per_question": {"type": "array", "items": {"type": "integer"}}
+            }
+          },
+          "alternative_sql": {
+            "type": "object",
+            "required": ["accepted", "note"],
+            "properties": {"accepted": {"type": "integer"}, "note": {"type": "string"}}
+          },
+          "denominators": {
+            "type": "object",
+            "required": ["questions_total", "gold_executable", "gold_excluded", "excluded_reasons"],
+            "properties": {
+              "questions_total": {"type": "integer"},
+              "gold_executable": {"type": "integer"},
+              "gold_excluded": {"type": "integer"},
+              "excluded_reasons": {"type": "object", "additionalProperties": {"type": "integer"}}
+            }
+          },
+          "bootstrap": {
+            "type": "object",
+            "required": ["macro_family", "micro_question"],
+            "properties": {
+              "macro_family": {"$ref": "#/$defs/bootstrapBlock"},
+              "micro_question": {"$ref": "#/$defs/bootstrapBlock"}
+            }
+          },
+          "token_limit_share": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "token_limit_note": {"type": "string"}
+        }
+      }
+    },
+    "paired": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["n_paired_questions", "micro_delta", "micro_ci95", "macro_delta",
+                     "macro_ci95", "b", "c", "mcnemar_exact_p", "primary_unit"],
+        "properties": {
+          "n_paired_questions": {"type": "integer"},
+          "micro_delta": {"type": "number", "minimum": -1, "maximum": 1},
+          "micro_ci95": {"type": "array", "items": {"type": "number"}},
+          "macro_delta": {"type": "number", "minimum": -1, "maximum": 1},
+          "macro_ci95": {"type": ["array", "null"], "items": {"type": "number"}},
+          "n_paired_families": {"type": "integer"},
+          "b": {"type": "integer"},
+          "c": {"type": "integer"},
+          "mcnemar_exact_p": {"type": "number"},
+          "primary_unit": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hashedFile": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "hashedCount": {
+      "type": "object",
+      "required": ["path", "sha256", "n"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "n": {"type": "integer"}
+      }
+    },
+    "bootstrapBlock": {
+      "type": "object",
+      "required": ["unit", "ci95"],
+      "properties": {
+        "unit": {"enum": ["family", "question"]},
+        "ci95": {"type": ["array", "null"], "items": {"type": "number"}},
+        "point": {"type": ["number", "null"]},
+        "n_families": {"type": "integer"},
+        "n": {"type": "integer"},
+        "resamples": {"type": "integer"},
+        "seed": {"type": "integer"}
+      }
+    }
+  }
+}
