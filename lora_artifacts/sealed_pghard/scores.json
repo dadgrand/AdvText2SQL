@@ -1,0 +1,698 @@
+{
+  "name": "sealed_pghard_scores",
+  "version": 1,
+  "series": "sealed pg_hard closed confirmation",
+  "manifest": {
+    "path": "cluster/runs/sealed_pghard_manifest.json",
+    "sha256": "28152c479bafb1c6a368633fce46f61a288c74e4d9060bb7a19c3c01f4272b34"
+  },
+  "decode_record": {
+    "path": "cluster/runs/sealed_pghard_decodes.json",
+    "sha256": "8f07499f0ae28c4e26c297163af52d9d844aa8c3b2d5d947bf6b1cb1fa3c2782"
+  },
+  "control_identity": {
+    "file": "cluster/preds/pghard_B.json",
+    "sha256": "f1812887e5764b3e1268a42c88d3089d2c32cdd7b4479152cd8fa6012cba7bbe",
+    "decoded_from_adapter": {
+      "path": "/home/dadgrand/runs/arms/cands/step200",
+      "sha256": "d9dca06edeeda3d49e379004e7715914c8291e95c2bf88196b46d6bc297d83f7"
+    },
+    "flag": "NOT the B_real adapter named by FINAL_SELECTION_RULE (cands_b_real/tok352421). A finalist-vs-control interval against this file measures the finalist against the old B arm. Captain ruling pending: accept the sealed B arm or authorise a fresh B_real decode as a separately labelled arm."
+  },
+  "repair_policy": "one fixed formatting-only pass applied identically to all arms (fences/prose, first statement, trailing semicolon); published as a separate column and never used to rescue a raw loser",
+  "arms": {
+    "base_7b": {
+      "label": "base 7B (finalist)",
+      "role": "finalist",
+      "predictions": {
+        "path": "cluster/runs/sealed_pghard/preds/base_7b_pghard.json",
+        "sha256": "32685f13ece7bbd8d67c1b20a461fd0b26dfb9112b1325a2f34a5622b7d1c8cc"
+      },
+      "raw": {
+        "micro": {
+          "correct": 30,
+          "n": 96,
+          "value": 0.3125,
+          "percent": 31.25,
+          "denominator": "gold_executable",
+          "denominator_definition": "pooled over all databases: sum(correct) / sum(gold-executable cases)",
+          "result_usable": false
+        },
+        "macro": {
+          "mean_ex": 0.3125,
+          "n_databases": 12,
+          "n_databases_in_shard": 12,
+          "denominator": "n_databases",
+          "denominator_definition": "unweighted mean of per-database EX over databases with at least one gold-executable case",
+          "result_usable": false
+        },
+        "per_schema": {
+          "pghard_airline": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 1
+          },
+          "pghard_banking": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 2
+          },
+          "pghard_education": {
+            "questions": 8,
+            "correct": 5,
+            "ex": 0.625,
+            "pred_unexecutable": 2
+          },
+          "pghard_energy": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 2
+          },
+          "pghard_healthcare": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 3
+          },
+          "pghard_logistics": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_manufacturing": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_marketplace": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 2
+          },
+          "pghard_retail_orders": {
+            "questions": 8,
+            "correct": 0,
+            "ex": 0.0,
+            "pred_unexecutable": 3
+          },
+          "pghard_ride_hailing": {
+            "questions": 8,
+            "correct": 1,
+            "ex": 0.125,
+            "pred_unexecutable": 6
+          },
+          "pghard_streaming": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_telecom": {
+            "questions": 8,
+            "correct": 4,
+            "ex": 0.5,
+            "pred_unexecutable": 1
+          }
+        }
+      },
+      "repaired": {
+        "micro": {
+          "correct": 30,
+          "n": 96,
+          "value": 0.3125,
+          "percent": 31.25,
+          "denominator": "gold_executable",
+          "denominator_definition": "pooled over all databases: sum(correct) / sum(gold-executable cases)",
+          "result_usable": false
+        },
+        "macro": {
+          "mean_ex": 0.3125,
+          "n_databases": 12,
+          "n_databases_in_shard": 12,
+          "denominator": "n_databases",
+          "denominator_definition": "unweighted mean of per-database EX over databases with at least one gold-executable case",
+          "result_usable": false
+        },
+        "per_schema": {
+          "pghard_airline": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 1
+          },
+          "pghard_banking": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 2
+          },
+          "pghard_education": {
+            "questions": 8,
+            "correct": 5,
+            "ex": 0.625,
+            "pred_unexecutable": 2
+          },
+          "pghard_energy": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 2
+          },
+          "pghard_healthcare": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 3
+          },
+          "pghard_logistics": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_manufacturing": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_marketplace": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 2
+          },
+          "pghard_retail_orders": {
+            "questions": 8,
+            "correct": 0,
+            "ex": 0.0,
+            "pred_unexecutable": 3
+          },
+          "pghard_ride_hailing": {
+            "questions": 8,
+            "correct": 1,
+            "ex": 0.125,
+            "pred_unexecutable": 6
+          },
+          "pghard_streaming": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_telecom": {
+            "questions": 8,
+            "correct": 4,
+            "ex": 0.5,
+            "pred_unexecutable": 1
+          }
+        }
+      }
+    },
+    "qwen3_14b_base": {
+      "label": "Qwen3-14B base (secondary)",
+      "role": "secondary",
+      "predictions": {
+        "path": "cluster/runs/sealed_pghard/preds/qwen3_14b_base_pghard.json",
+        "sha256": "11ff73a7fe0815246a09eb6323e4c0fb097258f13bc4aca884888c4b79f7a418"
+      },
+      "raw": {
+        "micro": {
+          "correct": 39,
+          "n": 96,
+          "value": 0.40625,
+          "percent": 40.625,
+          "denominator": "gold_executable",
+          "denominator_definition": "pooled over all databases: sum(correct) / sum(gold-executable cases)",
+          "result_usable": false
+        },
+        "macro": {
+          "mean_ex": 0.40625,
+          "n_databases": 12,
+          "n_databases_in_shard": 12,
+          "denominator": "n_databases",
+          "denominator_definition": "unweighted mean of per-database EX over databases with at least one gold-executable case",
+          "result_usable": false
+        },
+        "per_schema": {
+          "pghard_airline": {
+            "questions": 8,
+            "correct": 4,
+            "ex": 0.5,
+            "pred_unexecutable": 1
+          },
+          "pghard_banking": {
+            "questions": 8,
+            "correct": 5,
+            "ex": 0.625,
+            "pred_unexecutable": 1
+          },
+          "pghard_education": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_energy": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_healthcare": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 2
+          },
+          "pghard_logistics": {
+            "questions": 8,
+            "correct": 5,
+            "ex": 0.625,
+            "pred_unexecutable": 1
+          },
+          "pghard_manufacturing": {
+            "questions": 8,
+            "correct": 1,
+            "ex": 0.125,
+            "pred_unexecutable": 3
+          },
+          "pghard_marketplace": {
+            "questions": 8,
+            "correct": 6,
+            "ex": 0.75,
+            "pred_unexecutable": 2
+          },
+          "pghard_retail_orders": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 2
+          },
+          "pghard_ride_hailing": {
+            "questions": 8,
+            "correct": 4,
+            "ex": 0.5,
+            "pred_unexecutable": 1
+          },
+          "pghard_streaming": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 2
+          },
+          "pghard_telecom": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 1
+          }
+        }
+      },
+      "repaired": {
+        "micro": {
+          "correct": 39,
+          "n": 96,
+          "value": 0.40625,
+          "percent": 40.625,
+          "denominator": "gold_executable",
+          "denominator_definition": "pooled over all databases: sum(correct) / sum(gold-executable cases)",
+          "result_usable": false
+        },
+        "macro": {
+          "mean_ex": 0.40625,
+          "n_databases": 12,
+          "n_databases_in_shard": 12,
+          "denominator": "n_databases",
+          "denominator_definition": "unweighted mean of per-database EX over databases with at least one gold-executable case",
+          "result_usable": false
+        },
+        "per_schema": {
+          "pghard_airline": {
+            "questions": 8,
+            "correct": 4,
+            "ex": 0.5,
+            "pred_unexecutable": 1
+          },
+          "pghard_banking": {
+            "questions": 8,
+            "correct": 5,
+            "ex": 0.625,
+            "pred_unexecutable": 1
+          },
+          "pghard_education": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_energy": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_healthcare": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 2
+          },
+          "pghard_logistics": {
+            "questions": 8,
+            "correct": 5,
+            "ex": 0.625,
+            "pred_unexecutable": 1
+          },
+          "pghard_manufacturing": {
+            "questions": 8,
+            "correct": 1,
+            "ex": 0.125,
+            "pred_unexecutable": 3
+          },
+          "pghard_marketplace": {
+            "questions": 8,
+            "correct": 6,
+            "ex": 0.75,
+            "pred_unexecutable": 2
+          },
+          "pghard_retail_orders": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 2
+          },
+          "pghard_ride_hailing": {
+            "questions": 8,
+            "correct": 4,
+            "ex": 0.5,
+            "pred_unexecutable": 1
+          },
+          "pghard_streaming": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 2
+          },
+          "pghard_telecom": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 1
+          }
+        }
+      }
+    },
+    "control": {
+      "label": "control as named by the task (old B arm, step200)",
+      "role": "control",
+      "predictions": {
+        "path": "cluster/preds/pghard_B.json",
+        "sha256": "f1812887e5764b3e1268a42c88d3089d2c32cdd7b4479152cd8fa6012cba7bbe"
+      },
+      "raw": {
+        "micro": {
+          "correct": 16,
+          "n": 96,
+          "value": 0.16666666666666666,
+          "percent": 16.666666666666668,
+          "denominator": "gold_executable",
+          "denominator_definition": "pooled over all databases: sum(correct) / sum(gold-executable cases)",
+          "result_usable": false
+        },
+        "macro": {
+          "mean_ex": 0.16666666666666666,
+          "n_databases": 12,
+          "n_databases_in_shard": 12,
+          "denominator": "n_databases",
+          "denominator_definition": "unweighted mean of per-database EX over databases with at least one gold-executable case",
+          "result_usable": false
+        },
+        "per_schema": {
+          "pghard_airline": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 3
+          },
+          "pghard_banking": {
+            "questions": 8,
+            "correct": 0,
+            "ex": 0.0,
+            "pred_unexecutable": 3
+          },
+          "pghard_education": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 2
+          },
+          "pghard_energy": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 2
+          },
+          "pghard_healthcare": {
+            "questions": 8,
+            "correct": 1,
+            "ex": 0.125,
+            "pred_unexecutable": 4
+          },
+          "pghard_logistics": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 2
+          },
+          "pghard_manufacturing": {
+            "questions": 8,
+            "correct": 1,
+            "ex": 0.125,
+            "pred_unexecutable": 2
+          },
+          "pghard_marketplace": {
+            "questions": 8,
+            "correct": 0,
+            "ex": 0.0,
+            "pred_unexecutable": 2
+          },
+          "pghard_retail_orders": {
+            "questions": 8,
+            "correct": 0,
+            "ex": 0.0,
+            "pred_unexecutable": 4
+          },
+          "pghard_ride_hailing": {
+            "questions": 8,
+            "correct": 0,
+            "ex": 0.0,
+            "pred_unexecutable": 2
+          },
+          "pghard_streaming": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_telecom": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 2
+          }
+        }
+      },
+      "repaired": {
+        "micro": {
+          "correct": 16,
+          "n": 96,
+          "value": 0.16666666666666666,
+          "percent": 16.666666666666668,
+          "denominator": "gold_executable",
+          "denominator_definition": "pooled over all databases: sum(correct) / sum(gold-executable cases)",
+          "result_usable": false
+        },
+        "macro": {
+          "mean_ex": 0.16666666666666666,
+          "n_databases": 12,
+          "n_databases_in_shard": 12,
+          "denominator": "n_databases",
+          "denominator_definition": "unweighted mean of per-database EX over databases with at least one gold-executable case",
+          "result_usable": false
+        },
+        "per_schema": {
+          "pghard_airline": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 3
+          },
+          "pghard_banking": {
+            "questions": 8,
+            "correct": 0,
+            "ex": 0.0,
+            "pred_unexecutable": 3
+          },
+          "pghard_education": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 2
+          },
+          "pghard_energy": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 2
+          },
+          "pghard_healthcare": {
+            "questions": 8,
+            "correct": 1,
+            "ex": 0.125,
+            "pred_unexecutable": 4
+          },
+          "pghard_logistics": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 2
+          },
+          "pghard_manufacturing": {
+            "questions": 8,
+            "correct": 1,
+            "ex": 0.125,
+            "pred_unexecutable": 2
+          },
+          "pghard_marketplace": {
+            "questions": 8,
+            "correct": 0,
+            "ex": 0.0,
+            "pred_unexecutable": 2
+          },
+          "pghard_retail_orders": {
+            "questions": 8,
+            "correct": 0,
+            "ex": 0.0,
+            "pred_unexecutable": 4
+          },
+          "pghard_ride_hailing": {
+            "questions": 8,
+            "correct": 0,
+            "ex": 0.0,
+            "pred_unexecutable": 2
+          },
+          "pghard_streaming": {
+            "questions": 8,
+            "correct": 2,
+            "ex": 0.25,
+            "pred_unexecutable": 1
+          },
+          "pghard_telecom": {
+            "questions": 8,
+            "correct": 3,
+            "ex": 0.375,
+            "pred_unexecutable": 2
+          }
+        }
+      }
+    }
+  },
+  "schema_level_paired": {
+    "base_7b_vs_control": {
+      "macro": {
+        "unit": "schema",
+        "n_schemas": 12,
+        "delta_macro": 0.145833,
+        "ci95": [
+          0.072917,
+          0.229167
+        ],
+        "resamples": 10000,
+        "seed": 0,
+        "leave_one_schema_out_delta_range": [
+          0.125,
+          0.159091
+        ]
+      },
+      "question_level_from_harness": {
+        "shard": "pghard",
+        "baseline": "/home/stonemonkey/Documents/TalentHub/research/advtext2sql/cluster/preds/pghard_B.json",
+        "current": "/home/stonemonkey/Documents/TalentHub/research/advtext2sql/cluster/runs/sealed_pghard/preds/base_7b_pghard.json",
+        "same_source": false,
+        "n_paired": 96,
+        "denominator": "paired_cases",
+        "denominator_definition": "ids present in both files whose native gold executed (one case per question id, resampled by question id)",
+        "n_common_ids": 96,
+        "n_excluded_gold_unexecutable": 0,
+        "n_excluded_missing_prediction": 0,
+        "missing_in_current": [],
+        "missing_in_baseline": [],
+        "b": 16,
+        "c": 2,
+        "discordant": 18,
+        "mcnemar_exact_p": 0.001312255859375,
+        "delta_ex": 0.14583333333333334,
+        "bootstrap95": [
+          0.0625,
+          0.22916666666666666
+        ],
+        "n_boot": 10000,
+        "seed": 0
+      }
+    },
+    "qwen3_14b_base_vs_control": {
+      "macro": {
+        "unit": "schema",
+        "n_schemas": 12,
+        "delta_macro": 0.239583,
+        "ci95": [
+          0.104167,
+          0.385417
+        ],
+        "resamples": 10000,
+        "seed": 0,
+        "leave_one_schema_out_delta_range": [
+          0.193182,
+          0.261364
+        ]
+      },
+      "question_level_from_harness": {
+        "shard": "pghard",
+        "baseline": "/home/stonemonkey/Documents/TalentHub/research/advtext2sql/cluster/preds/pghard_B.json",
+        "current": "/home/stonemonkey/Documents/TalentHub/research/advtext2sql/cluster/runs/sealed_pghard/preds/qwen3_14b_base_pghard.json",
+        "same_source": false,
+        "n_paired": 96,
+        "denominator": "paired_cases",
+        "denominator_definition": "ids present in both files whose native gold executed (one case per question id, resampled by question id)",
+        "n_common_ids": 96,
+        "n_excluded_gold_unexecutable": 0,
+        "n_excluded_missing_prediction": 0,
+        "missing_in_current": [],
+        "missing_in_baseline": [],
+        "b": 29,
+        "c": 6,
+        "discordant": 35,
+        "mcnemar_exact_p": 0.0001168418675661087,
+        "delta_ex": 0.23958333333333334,
+        "bootstrap95": [
+          0.125,
+          0.3541666666666667
+        ],
+        "n_boot": 10000,
+        "seed": 0
+      }
+    }
+  },
+  "consequence": {
+    "finalist_vs_control": "base 7B beats the sealed B arm (old cands/step200) by +14.58 pp macro on 12 schemas, schema CI [7.29, 22.92]: the closed interval excludes zero, so under the rule the finalist is better than THAT control; the claim is conditional on the control-identity ruling because this file is not B_real tok352421",
+    "secondary_vs_finalist": "Qwen3-14B base (secondary) scores 40.62 % macro on the closed set against the finalist's 31.25 % \u2014 the closed set is hard-structure-heavy and the untuned 14B base is ahead there. The rule names the finalist before the closed set is opened, so this cannot switch the finalist post hoc; it is recorded as a finding for the next pre-registration (base-family candidates should be compared on the closed set before naming).",
+    "control_identity": "if the captain instead authorises a fresh B_real decode, the finalist-vs-B_real interval must be recomputed and this table superseded; nothing here should be quoted against B_real"
+  }
+}
