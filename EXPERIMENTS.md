@@ -15,9 +15,10 @@
 | W2-sweep-e | — | real-only 4 112 | 7B instruct | 9027 (cancelled PENDING) | — | not_run | — |
 | W3-slice | — | external diagnostics | — | — | — | running | `datasets/join3_slice/` |
 | W4-D-synth | — | training schemas | local qwen3.8 | — | — | running | `datasets/join3_synth/` |
-| N1-sources | — | SB/StatBot/ZeroLink/586 | — | — | — | planned | `datasets/week2/` |
+| N1-sources | 38aadfa | 949 rows / 30,698 tok | — | — | — | measured | `datasets/week2/` |
+| N1-statbot | 38aadfa | 122 staged (15,160 tok) | — | — | — | blocked (no PG dump) | `datasets/week2/statbot/` |
 | N2-internal-dev | — | new families | — | — | — | planned | `datasets/internal_new/` |
-| N3-fullft-smoke | — | real-only 4 112 | 7B instruct | — | H200 2 | planned | `cluster/runs/fullft_7b_*` |
+| N3-fullft-smoke | — | real-only 4 112 | 7B instruct | 9044 (1 GPU) / 9036 (2 GPU pending) | gpu14 | measured (1 GPU) | `~/lora_fullrun/ws1_fp32_9044.json` |
 
 ## Ограничения
 
